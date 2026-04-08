@@ -1,0 +1,18 @@
+{
+  "law_id": "law.transfer.security",
+  "article_id": "art.high_value_transfer_auth",
+  "version": "1.0.3",
+  "article_type": "obligation",
+  "title": "High Value Transfer Authorization",
+  "content": "Transfers above 500 JOD require fresh authorization",
+  "status": "active",
+  "created_tps": "TPS.y29.M02.W01.D1.H00.m00",
+  "effective_tps": "TPS.y29.M02.W01.D1.H00.m00",
+  "conditions": [
+    {
+      "field": "amount",
+      "operator": ">",
+      "value": 500
+    }
+  ]
+}

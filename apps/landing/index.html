@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nextera OpenAct DFL</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@quasar/extras/material-icons/material-icons.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quasar@2.18.5/dist/quasar.prod.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <style>
+      :root {
+        --bg-top: #0b1120;
+        --bg-mid: #12172c;
+        --bg-low: #21174c;
+        --text-main: #f6f4ff;
+        --text-muted: #bfc2df;
+        --accent-cyan: #00d4ff;
+        --accent-amber: #ffba3b;
+        --accent-rose: #ff5f91;
+        --panel-bg: rgba(255, 255, 255, 0.06);
+        --panel-border: rgba(255, 255, 255, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "IBM Plex Sans", sans-serif;
+        color: var(--text-main);
+        background: radial-gradient(1200px 600px at 8% -10%, #2f2c96 0%, transparent 60%),
+          radial-gradient(900px 600px at 90% 0%, #6a1f78 0%, transparent 65%),
+          linear-gradient(165deg, var(--bg-top), var(--bg-mid) 45%, var(--bg-low));
+        min-height: 100vh;
+      }
+
+      .hero-title,
+      .section-title {
+        font-family: "Space Grotesk", sans-serif;
+        letter-spacing: 0.02em;
+      }
+
+      .hero {
+        padding: 72px 0 48px;
+      }
+
+      .hero-title {
+        font-size: clamp(2rem, 5vw, 4rem);
+        margin: 0;
+        line-height: 1.05;
+      }
+
+      .hero-subtitle {
+        color: var(--text-muted);
+        max-width: 720px;
+        font-size: 1.1rem;
+      }
+
+      .code-frame {
+        background: rgba(1, 6, 22, 0.75);
+        border: 1px solid var(--panel-border);
+        border-radius: 16px;
+        padding: 14px 16px;
+        font-family: "Space Grotesk", monospace;
+        font-size: 0.9rem;
+        color: #ddf5ff;
+        overflow-x: auto;
+      }
+
+      .section {
+        margin: 20px 0;
+      }
+
+      .panel {
+        background: var(--panel-bg);
+        border: 1px solid var(--panel-border);
+        border-radius: 18px;
+        padding: 18px;
+        backdrop-filter: blur(6px);
+      }
+
+      .section-title {
+        font-size: clamp(1.35rem, 3vw, 2rem);
+        margin: 0 0 12px;
+      }
+
+      .section-body {
+        color: var(--text-muted);
+        line-height: 1.65;
+      }
+
+      .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 14px;
+      }
+
+      .usecase-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+
+      .cta-box {
+        background: linear-gradient(130deg, rgba(0, 212, 255, 0.2), rgba(255, 95, 145, 0.2));
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+
+      th {
+        color: #eff4ff;
+        font-weight: 600;
+      }
+
+      td {
+        color: var(--text-muted);
+      }
+
+      .footer {
+        color: var(--text-muted);
+        font-size: 0.92rem;
+        text-align: center;
+        padding: 24px 0 36px;
+      }
+
+      @media (max-width: 800px) {
+        .hero {
+          padding-top: 44px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="q-app"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/vue@3/dist/vue.global.prod.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/quasar@2.18.5/dist/quasar.umd.prod.js"></script>
+
+    <script>
+      const { createApp } = Vue;
+      const { Quasar } = window;
+
+      const articleTypes = [
+        { name: "Right", color: "positive" },
+        { name: "Obligation", color: "info" },
+        { name: "Prohibition", color: "negative" },
+        { name: "System", color: "primary" },
+        { name: "Constraint", color: "warning" },
+        { name: "Declaration", color: "grey-4" }
+      ];
+
+      const diffRows = [
+        ["Policies", "Static text", "Structured law"],
+        ["Enforcement", "Manual / implicit", "Automatic"],
+        ["Versioning", "Weak", "Explicit"],
+        ["Time", "Ignored", "TPS-anchored"],
+        ["Audit", "Partial", "Deterministic"],
+        ["Execution", "Separate", "Integrated"]
+      ];
+
+      const app = createApp({
+        data() {
+          return {
+            articleTypes,
+            diffRows
+          };
+        },
+        template: `
+          <q-layout view="hHh lpR fFf">
+            <q-header elevated class="bg-transparent text-white" style="backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,.16)">
+              <q-toolbar class="q-px-md q-px-lg-xl">
+                <q-toolbar-title class="hero-title" style="font-size:1.2rem;">Nextera OpenAct DFL</q-toolbar-title>
+                <q-btn flat color="white" label="Read Spec" href="#spec" />
+                <q-btn unelevated color="cyan-4" text-color="black" label="Get Started" class="q-ml-sm" />
+              </q-toolbar>
+            </q-header>
+
+            <q-page-container>
+              <q-page class="q-px-md q-px-lg-xl">
+                <section class="hero">
+                  <q-badge color="deep-purple-3" text-color="black" class="q-pa-sm">Law, made executable</q-badge>
+                  <h1 class="hero-title q-mt-md">Define law as structured, versioned, time-bound coordinates.</h1>
+                  <p class="hero-subtitle q-mt-md">
+                    Replace policy documents with executable legal objects anchored in TPS, compiled to IDEL,
+                    enforced by AXIS, and proven through OpenLogs.
+                  </p>
+                  <div class="code-frame q-mt-lg">dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3@T:TPS.y29.M04.W01.D7.H07.m30</div>
+                  <div class="q-mt-md row q-gutter-sm">
+                    <q-chip color="cyan-4" text-color="black">Not text</q-chip>
+                    <q-chip color="amber-4" text-color="black">Not agreements</q-chip>
+                    <q-chip color="pink-4" text-color="black">Executable law</q-chip>
+                  </div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">The Problem</h2>
+                  <p class="section-body">
+                    Traditional policies are ambiguous, non-executable, and disconnected from runtime behavior.
+                    Systems claim consent, but cannot deterministically prove what law governed execution.
+                  </p>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">What Is DFL</h2>
+                  <p class="section-body">Digital Fabric Law is a standard for defining executable law as structured objects and deterministic coordinates.</p>
+                  <div class="card-grid q-mt-md">
+                    <div class="panel" v-for="type in articleTypes" :key="type.name">
+                      <div class="row items-center q-gutter-sm">
+                        <q-icon name="gavel" size="20px" />
+                        <strong>{{ type.name }}</strong>
+                        <q-badge :color="type.color" text-color="black">Article Type</q-badge>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section id="spec" class="section panel">
+                  <h2 class="section-title">Core Coordinate</h2>
+                  <div class="code-frame">dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3@T:TPS.y29.M04.W01.D7.H07.m30#C:actor=user.finance_admin;amount=900</div>
+                  <p class="section-body q-mt-sm">
+                    The coordinate captures identity, version, article, temporal point, and execution context.
+                  </p>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">Why It Is Different</h2>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Feature</th>
+                          <th>Traditional Systems</th>
+                          <th>OpenAct DFL</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="row in diffRows" :key="row[0]">
+                          <td>{{ row[0] }}</td>
+                          <td>{{ row[1] }}</td>
+                          <td>{{ row[2] }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">Use Cases</h2>
+                  <div class="card-grid">
+                    <div class="panel">
+                      <div><span class="usecase-dot" style="background:#00d4ff"></span>Finance</div>
+                      <p class="section-body q-mb-none">Transaction approvals, risk controls, deterministic compliance.</p>
+                    </div>
+                    <div class="panel">
+                      <div><span class="usecase-dot" style="background:#ffba3b"></span>Identity</div>
+                      <p class="section-body q-mb-none">Access control, ownership rights, context-aware permissions.</p>
+                    </div>
+                    <div class="panel">
+                      <div><span class="usecase-dot" style="background:#ff5f91"></span>Enterprise</div>
+                      <p class="section-body q-mb-none">Operational constraints, internal regulation, system enforcement.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section panel cta-box">
+                  <h2 class="section-title">Build With DFL</h2>
+                  <p class="section-body">Start with the SDK and CLI, publish law versions to the server, and enforce them in runtime intent execution through AXIS + TickAuth.</p>
+                  <div class="row q-gutter-sm q-mt-md">
+                    <q-btn unelevated color="cyan-4" text-color="black" label="Read Specification" />
+                    <q-btn outline color="white" label="Install SDK" />
+                    <q-btn flat color="white" label="Try CLI" />
+                  </div>
+                </section>
+
+                <div class="footer">Nextera OpenAct DFL • Structured • Versioned • Time-bound • Executable • Provable</div>
+              </q-page>
+            </q-page-container>
+          </q-layout>
+        `
+      });
+
+      app.use(Quasar, { config: {} });
+      app.mount("#q-app");
+    </script>
+  </body>
+</html>

@@ -1,0 +1,16 @@
+# Error Codes
+
+- `DFL_COORDINATE_INVALID`
+- `DFL_VERSION_INVALID`
+- `DFL_TPS_INVALID`
+- `DFL_ARTICLE_TYPE_INVALID`
+- `DFL_CONTEXT_INVALID`
+- `DFL_SCHEMA_INVALID`
+- `DFL_STATE_TRANSITION_INVALID`
+- `DFL_ARTICLE_MEMBERSHIP_INVALID`
+
+Each error should include:
+
+- `code`
+- `message`
+- `path` (optional)

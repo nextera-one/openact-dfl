@@ -1,0 +1,16 @@
+{
+  "name": "@nextera.one/openact-dfl-client",
+  "version": "0.1.0",
+  "description": "OpenAct DFL client utilities",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": ["dist"],
+  "dependencies": {
+    "@nextera.one/openact-dfl-sdk": "0.1.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "echo \"No tests yet for @nextera.one/openact-dfl-client\""
+  }
+}
