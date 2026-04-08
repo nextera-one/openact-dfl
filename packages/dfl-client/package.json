@@ -1,13 +1,18 @@
 {
   "name": "@nextera.one/openact-dfl-client",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "OpenAct DFL client utilities",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
-    "@nextera.one/openact-dfl-sdk": "0.1.0"
+    "@nextera.one/openact-dfl-sdk": "^0.1.0"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",

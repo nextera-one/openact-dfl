@@ -22,5 +22,5 @@ npm run dev:landing
 
 ```bash
 ./scripts/publish-all.sh
-./scripts/install-published.sh 0.1.0
+./scripts/install-published.sh 0.1.2
 ```

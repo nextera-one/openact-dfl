@@ -145,6 +145,11 @@ export function validateLawSchema(law: Law): ValidationResult {
     errors.push(...validateTps(law.effective_tps).errors.map((e) => ({ ...e, path: "effective_tps" })));
   }
 
+  if (!Array.isArray(law.articles)) {
+    errors.push({ code: "DFL_SCHEMA_INVALID", message: "articles must be an array", path: "articles" });
+    return result(errors);
+  }
+
   for (const [idx, article] of law.articles.entries()) {
     const articleValidation = validateArticleSchema(article);
     errors.push(...articleValidation.errors.map((e) => ({ ...e, path: `articles[${idx}].${e.path ?? ""}` })));

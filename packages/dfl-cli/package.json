@@ -1,16 +1,21 @@
 {
   "name": "@nextera.one/openact-dfl-cli",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "OpenAct DFL CLI",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "dfl": "dist/index.js"
   },
   "dependencies": {
-    "@nextera.one/openact-dfl-sdk": "0.1.0",
+    "@nextera.one/openact-dfl-sdk": "^0.1.2",
     "commander": "^13.1.0"
   },
   "devDependencies": {

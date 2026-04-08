@@ -8,6 +8,7 @@ import {
   validateArticleBelongsToLaw,
   validateArticleSchema,
   validateLawSchema,
+  validateTps,
   type Article,
   type Law
 } from "@nextera.one/openact-dfl-sdk";
@@ -154,6 +155,14 @@ app.get("/laws", (req, res) => {
   const effectiveTps =
     typeof req.query.effective_tps === "string" ? req.query.effective_tps : undefined;
 
+  if (effectiveTps) {
+    const tpsValidation = validateTps(effectiveTps);
+    if (!tpsValidation.ok) {
+      res.status(400).json(tpsValidation);
+      return;
+    }
+  }
+
   const allLaws = Array.from(lawsById.keys())
     .map((lawId) => latestLawVersion(lawId))
     .filter((law): law is Law => Boolean(law));
@@ -165,7 +174,7 @@ app.get("/laws", (req, res) => {
     if (tag && !(law.tags ?? []).includes(tag)) {
       return false;
     }
-    if (effectiveTps && (law.effective_tps ?? law.created_tps) > effectiveTps) {
+    if (effectiveTps && compareTps(law.effective_tps ?? law.created_tps, effectiveTps) > 0) {
       return false;
     }
     return true;

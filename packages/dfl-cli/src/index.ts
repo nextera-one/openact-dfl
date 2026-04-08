@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { readFile, writeFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { stdin as input, stdout as output } from "node:process";
 import { Command } from "commander";
 import {
@@ -25,6 +26,8 @@ import {
   type ArticleType
 } from "@nextera.one/openact-dfl-sdk";
 
+const require = createRequire(import.meta.url);
+const packageJson = require("../package.json") as { version: string };
 const DEFAULT_TPS = "TPS.y0.M01.W01.D1.H00.m00";
 
 async function readStdin(): Promise<string> {
@@ -59,7 +62,7 @@ const program = new Command();
 program
   .name("dfl")
   .description("OpenAct DFL CLI")
-  .version("0.1.0");
+  .version(packageJson.version);
 
 program
   .command("new")

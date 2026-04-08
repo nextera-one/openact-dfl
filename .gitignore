@@ -6,6 +6,9 @@ dist/
 build/
 coverage/
 *.tsbuildinfo
+packages/*/src/**/*.d.ts
+packages/*/src/**/*.js
+packages/*/src/**/*.js.map
 
 # environment
 .env

@@ -15,6 +15,7 @@ function parseEntityPart(part: string): {
   article_version?: string;
 } {
   const segments = part.split(";").filter(Boolean);
+  const allowedKeys = ["L", "LV", "A", "AV"];
 
   if (segments.length < 2 || segments.length > 4) {
     throw new DflSdkError(
@@ -34,6 +35,24 @@ function parseEntityPart(part: string): {
     }
     const key = segment.slice(0, idx);
     const value = segment.slice(idx + 1);
+    if (!allowedKeys.includes(key)) {
+      throw new DflSdkError(
+        "DFL_COORDINATE_INVALID",
+        `Unknown coordinate segment: ${key}`
+      );
+    }
+    if (map.has(key)) {
+      throw new DflSdkError(
+        "DFL_COORDINATE_INVALID",
+        `Duplicate coordinate segment: ${key}`
+      );
+    }
+    if (!value) {
+      throw new DflSdkError(
+        "DFL_COORDINATE_INVALID",
+        `Coordinate segment ${key} cannot be empty`
+      );
+    }
     map.set(key, decodePart(value));
   }
 
@@ -100,6 +119,10 @@ export function parseCoordinate(coordinate: string): ParsedCoordinate {
   }
 
   const parsedEntity = parseEntityPart(entityPart);
+  if (tpsIndex >= 0 && !tpsPart) {
+    throw new DflSdkError("DFL_COORDINATE_INVALID", "TPS segment cannot be empty");
+  }
+
   const parsedTps = tpsPart ? decodePart(tpsPart) : undefined;
   const parsedContext = parseContextFragment(ctxPart);
 
