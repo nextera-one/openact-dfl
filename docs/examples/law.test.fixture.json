@@ -1,0 +1,116 @@
+{
+  "law_id": "law.test.runtime",
+  "version": "1.0.0",
+  "title": "Runtime Test Law",
+  "description": "Stable fixture for SDK, CLI, server, and client smoke tests",
+  "status": "active",
+  "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+  "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+  "updated_tps": "TPS.y30.M01.W01.D1.H01.m00",
+  "change_note": "Initial test fixture",
+  "tags": ["test", "runtime", "fixture"],
+  "articles": [
+    {
+      "law_id": "law.test.runtime",
+      "article_id": "art.test.right.read",
+      "version": "1.0.0",
+      "article_type": "right",
+      "title": "Read Test Data",
+      "content": "A test actor may read fixture data",
+      "status": "active",
+      "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "target": ["actor.test_user"],
+      "conditions": [
+        {
+          "field": "actor.role",
+          "operator": "=",
+          "value": "tester"
+        }
+      ]
+    },
+    {
+      "law_id": "law.test.runtime",
+      "article_id": "art.test.obligation.audit",
+      "version": "1.0.0",
+      "article_type": "obligation",
+      "title": "Audit Test Action",
+      "content": "A test action must emit an audit event",
+      "status": "active",
+      "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "conditions": [
+        {
+          "field": "action.type",
+          "operator": "in",
+          "value": ["create", "update", "delete"]
+        }
+      ]
+    },
+    {
+      "law_id": "law.test.runtime",
+      "article_id": "art.test.prohibition.delete_locked",
+      "version": "1.0.0",
+      "article_type": "prohibition",
+      "title": "Prevent Locked Deletes",
+      "content": "Locked fixture records must not be deleted",
+      "status": "active",
+      "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "conditions": [
+        {
+          "field": "record.locked",
+          "operator": "=",
+          "value": true
+        }
+      ]
+    },
+    {
+      "law_id": "law.test.runtime",
+      "article_id": "art.test.system.enforce_context",
+      "version": "1.0.0",
+      "article_type": "system",
+      "title": "Require Runtime Context",
+      "content": "The runtime must provide fixture context",
+      "status": "active",
+      "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "conditions": [
+        {
+          "field": "context.fixture_id",
+          "operator": "exists"
+        }
+      ]
+    },
+    {
+      "law_id": "law.test.runtime",
+      "article_id": "art.test.constraint.max_amount",
+      "version": "1.0.0",
+      "article_type": "constraint",
+      "title": "Limit Test Amount",
+      "content": "A fixture amount must stay below the test ceiling",
+      "status": "active",
+      "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "conditions": [
+        {
+          "field": "amount",
+          "operator": "<=",
+          "value": 1000
+        }
+      ]
+    },
+    {
+      "law_id": "law.test.runtime",
+      "article_id": "art.test.declaration.fixture",
+      "version": "1.0.0",
+      "article_type": "declaration",
+      "title": "Fixture Declaration",
+      "content": "This law is a non-production test fixture",
+      "status": "active",
+      "created_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "effective_tps": "TPS.y30.M01.W01.D1.H00.m00",
+      "tags": ["definition"]
+    }
+  ]
+}
