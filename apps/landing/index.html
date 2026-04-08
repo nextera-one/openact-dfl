@@ -320,6 +320,199 @@
         border-color: rgba(99, 102, 241, 0.35);
       }
 
+      /* Code example */
+      .code-example {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 20px 24px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.78rem;
+        line-height: 1.75;
+        overflow-x: auto;
+        position: relative;
+        white-space: pre;
+        color: var(--text-secondary);
+      }
+
+      .code-example .kw {
+        color: #c084fc;
+      }
+      .code-example .fn {
+        color: #67e8f9;
+      }
+      .code-example .str {
+        color: #86efac;
+      }
+      .code-example .cm {
+        color: #52525b;
+        font-style: italic;
+      }
+      .code-example .pr {
+        color: #a1a1aa;
+      }
+      .code-example .tp {
+        color: #fbbf24;
+      }
+      .code-example .sym {
+        color: #71717a;
+      }
+      .code-example .var {
+        color: #e2e8f0;
+      }
+
+      .code-lang {
+        position: absolute;
+        top: 12px;
+        right: 16px;
+        font-size: 0.65rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--text-muted);
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Blockquote */
+      .quote-block {
+        border-left: 2px solid var(--accent);
+        padding: 16px 20px;
+        margin: 16px 0 0;
+        background: rgba(99, 102, 241, 0.04);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.6;
+      }
+
+      /* Pipeline */
+      .pipeline {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        margin: 16px 0;
+      }
+
+      .pipeline-step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 16px;
+        font-size: 0.88rem;
+        color: var(--text-secondary);
+      }
+
+      .pipeline-step .step-icon {
+        width: 32px;
+        height: 32px;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        flex-shrink: 0;
+      }
+
+      .pipeline-arrow {
+        padding-left: 30px;
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        line-height: 1;
+      }
+
+      /* Property cards */
+      .prop-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 12px;
+      }
+
+      .prop-card {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 16px;
+        transition: border-color var(--transition);
+      }
+
+      .prop-card:hover {
+        border-color: var(--border-hover);
+      }
+
+      .prop-card h4 {
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin: 0 0 6px;
+        color: var(--text-main);
+      }
+
+      .prop-card p {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* Constitution */
+      .constitution-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+
+      @media (max-width: 768px) {
+        .constitution-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .constitution-item {
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 14px 16px;
+        transition: border-color var(--transition);
+      }
+
+      .constitution-item:hover {
+        border-color: var(--border-hover);
+      }
+
+      .constitution-item .article-num {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.68rem;
+        color: var(--accent-light);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+      }
+
+      .constitution-item h4 {
+        font-size: 0.82rem;
+        font-weight: 600;
+        margin: 4px 0 6px;
+        color: var(--text-main);
+      }
+
+      .constitution-item p {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+        margin: 0;
+      }
+
+      /* Replaces table */
+      .replaces-table td:first-child {
+        color: var(--text-muted);
+        text-decoration: line-through;
+        opacity: 0.7;
+      }
+
+      .replaces-table td:last-child {
+        color: var(--accent-emerald);
+        font-weight: 500;
+      }
+
       /* Package cards */
       .pkg-grid {
         display: grid;
@@ -543,6 +736,100 @@
         ["Execution", "Separate", "Integrated"],
       ];
 
+      const replacesRows = [
+        ["Terms & Conditions", "Law"],
+        ["Backend validations", "Law"],
+        ["Middleware guards", "Law"],
+        ["Access control (RBAC)", "Law"],
+        ["Compliance logs", "OpenLogs"],
+      ];
+
+      const constitutionArticles = [
+        {
+          num: "I",
+          title: "Sovereignty of Intent",
+          desc: "No action shall exist without explicit intent declared by an identifiable actor.",
+        },
+        {
+          num: "II",
+          title: "Law Before Execution",
+          desc: "No intent shall be executed unless validated by applicable laws.",
+        },
+        {
+          num: "III",
+          title: "Temporal Validity",
+          desc: "Every intent must be bound to a valid moment in time via TPS.",
+        },
+        {
+          num: "IV",
+          title: "Identity Ownership",
+          desc: "Every action must be owned and signed by a valid identity.",
+        },
+        {
+          num: "V",
+          title: "Deterministic Law",
+          desc: "Law evaluation must produce consistent outcomes for identical inputs.",
+        },
+        {
+          num: "VI",
+          title: "Obligation Enforcement",
+          desc: "Laws may impose obligations that must be fulfilled before or after execution.",
+        },
+        {
+          num: "VII",
+          title: "Proof of Reality",
+          desc: "Every executed action must produce a verifiable OpenLogs record.",
+        },
+        {
+          num: "VIII",
+          title: "Transparent Enforcement",
+          desc: "All law decisions must be recorded and verifiable in OpenLogs.",
+        },
+        {
+          num: "IX",
+          title: "Silent Protection",
+          desc: "The system shall enforce law without requiring user interaction.",
+        },
+        {
+          num: "X",
+          title: "Immutable Fabric",
+          desc: "The Fabric shall represent a consistent, verifiable history of reality.",
+        },
+      ];
+
+      const pipelineSteps = [
+        {
+          icon: "edit",
+          label: "Intent (Needle)",
+          bg: "rgba(99,102,241,0.12)",
+          color: "#818cf8",
+        },
+        {
+          icon: "gavel",
+          label: "Law Evaluation (LIM)",
+          bg: "rgba(251,191,36,0.12)",
+          color: "#fbbf24",
+        },
+        {
+          icon: "check_circle",
+          label: "Allow / Deny / Require",
+          bg: "rgba(52,211,153,0.12)",
+          color: "#34d399",
+        },
+        {
+          icon: "settings",
+          label: "Execution",
+          bg: "rgba(96,165,250,0.12)",
+          color: "#60a5fa",
+        },
+        {
+          icon: "history",
+          label: "OpenLogs Record",
+          bg: "rgba(192,132,252,0.12)",
+          color: "#c084fc",
+        },
+      ];
+
       const packages = [
         {
           name: "@nextera.one/openact-dfl-sdk",
@@ -587,6 +874,9 @@
           return {
             articleTypes,
             diffRows,
+            replacesRows,
+            constitutionArticles,
+            pipelineSteps,
             packages,
           };
         },
@@ -607,10 +897,10 @@
                   <q-badge color="indigo-9" text-color="indigo-3" class="q-pa-sm" style="border: 1px solid rgba(99,102,241,0.3); font-weight: 500; letter-spacing: 0.02em; border-radius: 6px">Law, made executable</q-badge>
                   <h1 class="hero-title q-mt-md">Define law as structured, versioned, time-bound coordinates.</h1>
                   <p class="hero-subtitle q-mt-md">
-                    Replace policy documents with executable legal objects anchored in TPS, compiled to IDEL,
-                    enforced by AXIS, and proven through OpenLogs.
+                    Replace policy documents with executable legal objects anchored in TPS,
+                    validated by the SDK, served through the reference server, and recorded in OpenLogs.
                   </p>
-                  <div class="code-frame q-mt-lg">dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3@T:tps.m3.y29.m4.w1.d7.h7.m30.s0.m0</div>
+                  <div class="code-frame q-mt-lg">dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3@T:TPS.y29.M04.W01.D7.H07.m30</div>
                   <div class="q-mt-lg row q-gutter-sm">
                     <q-chip outline color="cyan-6" text-color="cyan-3" size="sm">Not text</q-chip>
                     <q-chip outline color="amber-8" text-color="amber-4" size="sm">Not agreements</q-chip>
@@ -642,12 +932,132 @@
                 </section>
                 </div>
 
+                <section class="section panel">
+                  <h2 class="section-title">The Solution</h2>
+                  <p class="section-body">Digital Fabric Law is machine-executable, enforced before execution, embedded into every action, and provable through OpenLogs records.</p>
+                  <div class="quote-block">No action becomes reality unless it is lawful.</div>
+                </section>
+
                 <section id="spec" class="section panel">
                   <h2 class="section-title">Core Coordinate</h2>
-                  <div class="code-frame">dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3@T:tps.m3.y29.mo04.w01.d7.h07.mi30.s00.ms000#C:actor=user.finance_admin;amount=900</div>
+                  <div class="code-frame">dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3@T:TPS.y29.M04.W01.D7.H07.m30#C:actor=user.finance_admin;amount=900</div>
                   <p class="section-body q-mt-sm">
                     The coordinate captures identity, version, article, temporal point, and execution context.
                   </p>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">Quick Example</h2>
+                  <p class="section-body q-mb-md">Build a law, add articles with conditions, and generate a coordinate — all type-safe.</p>
+                  <div class="code-example"><span class="code-lang">TypeScript</span><span class="kw">import</span> <span class="sym">{</span> createLaw<span class="sym">,</span> createArticle<span class="sym">,</span> createCondition<span class="sym">,</span> buildArticleCoordinate <span class="sym">}</span> <span class="kw">from</span> <span class="str">"@nextera.one/openact-dfl-sdk"</span><span class="sym">;</span>
+
+<span class="cm">// Define a law</span>
+<span class="kw">const</span> <span class="var">law</span> <span class="sym">=</span> <span class="fn">createLaw</span><span class="sym">({</span>
+  <span class="pr">law_id</span><span class="sym">:</span>  <span class="str">"law.transfer.security"</span><span class="sym">,</span>
+  <span class="pr">version</span><span class="sym">:</span> <span class="str">"1.2.0"</span><span class="sym">,</span>
+  <span class="pr">title</span><span class="sym">:</span>   <span class="str">"Transfer Security Law"</span><span class="sym">,</span>
+  <span class="pr">status</span><span class="sym">:</span>  <span class="str">"active"</span><span class="sym">,</span>
+<span class="sym">});</span>
+
+<span class="cm">// Create an article with conditions</span>
+<span class="kw">const</span> <span class="var">article</span> <span class="sym">=</span> <span class="fn">createArticle</span><span class="sym">({</span>
+  <span class="pr">law_id</span><span class="sym">:</span>       <span class="var">law</span><span class="sym">.</span><span class="pr">law_id</span><span class="sym">,</span>
+  <span class="pr">article_id</span><span class="sym">:</span>   <span class="str">"art.high_value_transfer_auth"</span><span class="sym">,</span>
+  <span class="pr">version</span><span class="sym">:</span>      <span class="str">"1.0.3"</span><span class="sym">,</span>
+  <span class="pr">article_type</span><span class="sym">:</span> <span class="str">"obligation"</span><span class="sym">,</span>
+  <span class="pr">title</span><span class="sym">:</span>        <span class="str">"High-Value Transfer Authorization"</span><span class="sym">,</span>
+  <span class="pr">content</span><span class="sym">:</span>      <span class="str">"Transfers above 500 require finance_admin approval."</span><span class="sym">,</span>
+  <span class="pr">conditions</span><span class="sym">:</span>   <span class="sym">[</span><span class="fn">createCondition</span><span class="sym">(</span><span class="str">"amount"</span><span class="sym">,</span> <span class="str">"gte"</span><span class="sym">,</span> <span class="tp">500</span><span class="sym">)]</span>
+<span class="sym">});</span>
+
+<span class="cm">// Generate a DFL coordinate</span>
+<span class="kw">const</span> <span class="var">coord</span> <span class="sym">=</span> <span class="fn">buildArticleCoordinate</span><span class="sym">({</span>
+  <span class="pr">law_id</span><span class="sym">:</span>          <span class="var">law</span><span class="sym">.</span><span class="pr">law_id</span><span class="sym">,</span>
+  <span class="pr">law_version</span><span class="sym">:</span>     <span class="var">law</span><span class="sym">.</span><span class="pr">version</span><span class="sym">,</span>
+  <span class="pr">article_id</span><span class="sym">:</span>      <span class="var">article</span><span class="sym">.</span><span class="pr">article_id</span><span class="sym">,</span>
+  <span class="pr">article_version</span><span class="sym">:</span> <span class="var">article</span><span class="sym">.</span><span class="pr">version</span><span class="sym">,</span>
+<span class="sym">});</span>
+
+console<span class="sym">.</span><span class="fn">log</span><span class="sym">(</span><span class="var">coord</span><span class="sym">);</span>
+<span class="cm">// dfl://L:law.transfer.security;LV:1.2.0;A:art.high_value_transfer_auth;AV:1.0.3</span></div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">How Law Works</h2>
+                  <p class="section-body q-mb-md">Every intent passes through the law pipeline before it becomes reality.</p>
+                  <div class="pipeline">
+                    <template v-for="(step, i) in pipelineSteps" :key="step.label">
+                      <div class="pipeline-step">
+                        <div class="step-icon" :style="{ background: step.bg, color: step.color }"><q-icon :name="step.icon" size="16px" /></div>
+                        <span>{{ step.label }}</span>
+                      </div>
+                      <div v-if="i < pipelineSteps.length - 1" class="pipeline-arrow">↓</div>
+                    </template>
+                  </div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">Key Properties</h2>
+                  <div class="prop-grid">
+                    <div class="prop-card">
+                      <h4>Deterministic</h4>
+                      <p>Same input → same outcome. Always.</p>
+                    </div>
+                    <div class="prop-card">
+                      <h4>Pre-Execution</h4>
+                      <p>Law is evaluated before execution, not after.</p>
+                    </div>
+                    <div class="prop-card">
+                      <h4>Transparent</h4>
+                      <p>All decisions are recorded in OpenLogs.</p>
+                    </div>
+                    <div class="prop-card">
+                      <h4>Versioned</h4>
+                      <p>Historical records remain valid under old law versions.</p>
+                    </div>
+                    <div class="prop-card">
+                      <h4>Composable</h4>
+                      <p>Multiple laws can apply to one intent.</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">The Digital Fabric Constitution</h2>
+                  <p class="section-body q-mb-md">Ten articles that govern all execution within the Digital Fabric.</p>
+                  <div class="constitution-grid">
+                    <div v-for="art in constitutionArticles" :key="art.num" class="constitution-item">
+                      <span class="article-num">Article {{ art.num }}</span>
+                      <h4>{{ art.title }}</h4>
+                      <p>{{ art.desc }}</p>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">What This Replaces</h2>
+                  <div class="table-wrap replaces-table">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Before</th>
+                          <th>Now</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr v-for="row in replacesRows" :key="row[0]">
+                          <td>{{ row[0] }}</td>
+                          <td>{{ row[1] }}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </section>
+
+                <section class="section panel">
+                  <h2 class="section-title">AI-Safe by Design</h2>
+                  <p class="section-body">AI proposes intent. Law validates. Execution is controlled. AI cannot bypass law — it can only request.</p>
+                  <div class="quote-block">AI cannot bypass law. It can only request.</div>
                 </section>
 
                 <section class="section panel">
@@ -707,7 +1117,7 @@
 
                 <section class="section panel cta-box">
                   <h2 class="section-title">Build With DFL</h2>
-                  <p class="section-body">Start with the SDK and CLI, publish law versions to the server, and enforce them in runtime intent execution through AXIS + TickAuth.</p>
+                  <p class="section-body">Start with the SDK and CLI, publish law versions to the reference server, and validate coordinates and articles with the OpenAct DFL toolchain.</p>
                   <div class="row q-gutter-sm q-mt-md">
                     <q-btn unelevated color="indigo-5" text-color="white" label="Read Specification" style="font-weight: 600; border-radius: 8px" href="https://github.com/nextera-one/openact-dfl" target="_blank" />
                     <q-btn outline color="grey-5" label="Install SDK" style="border-radius: 8px" href="https://www.npmjs.com/package/@nextera.one/openact-dfl-sdk" target="_blank" />
@@ -715,7 +1125,10 @@
                   </div>
                 </section>
 
-                <div class="footer">Nextera OpenAct DFL&ensp;·&ensp;Structured&ensp;·&ensp;Versioned&ensp;·&ensp;Time-bound&ensp;·&ensp;Executable&ensp;·&ensp;Provable</div>
+                <div class="footer">
+                  <p>Nextera OpenAct DFL&ensp;·&ensp;Structured&ensp;·&ensp;Versioned&ensp;·&ensp;Time-bound&ensp;·&ensp;Executable&ensp;·&ensp;Provable</p>
+                  <p style="margin-top: 12px; font-size: 0.72rem">© 2026 Nextera.One · Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener" style="color: var(--accent-light); text-decoration: none">CC BY 4.0</a></p>
+                </div>
                </div>
               </q-page>
             </q-page-container>
