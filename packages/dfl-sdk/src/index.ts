@@ -9,3 +9,4 @@ export * from "./builder.js";
 export * from "./coordinate.js";
 export * from "./versioning.js";
 export * from "./tps.js";
+export * from "./evaluator.js";
