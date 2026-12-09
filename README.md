@@ -1,5 +1,11 @@
 # OpenAct DFL Monorepo
 
+## Current maintenance scope
+
+Retain the practical policy DSL parser/evaluator and its existing types, client, server and CLI contracts as an experiment driven by application rules.
+
+The separate universal-law or digital-constitution product direction is retired. Additional policy-platform expansion needs a concrete application workflow. A configured evaluator applies application rules; it does not create external authority.
+
 This repository is split into separate projects:
 
 - `packages/dfl-types` → `@nextera.one/openact-dfl-types`
