@@ -1,0 +1,22 @@
+{
+  "opp_version": "0.3",
+  "type": "opp/project",
+  "id": "urn:opp:project:nextera-one:openact-dfl",
+  "owner": "https://github.com/nextera-one",
+  "state": "active",
+  "updated_at": "2026-12-09T13:39:05Z",
+  "payload": {
+    "title": "DFL — Digital Fabric Law",
+    "summary": "Versioned application laws and articles, dfl:// references and condition evaluation, with intent mapping and enforcement configured by the consuming application.",
+    "links": {
+      "home": "https://dfl.openat.nextera.one/",
+      "spec": "https://dfl.openat.nextera.one/spec/",
+      "history": "https://dfl.openat.nextera.one/history/",
+      "license": "https://dfl.openat.nextera.one/license/",
+      "source": "https://github.com/nextera-one/openact-dfl"
+    },
+    "license": null,
+    "release_status": "experimental",
+    "deployment_status": "published"
+  }
+}

@@ -1,0 +1,173 @@
+{
+  "coordinate": {
+    "input": "dfl://L:law.transfer.security;LV:1.2.0;A:art.transfer.limit;AV:1.0.0#C:channel=mobile;amount=90",
+    "parsed": {
+      "law_id": "law.transfer.security",
+      "law_version": "1.2.0",
+      "article_id": "art.transfer.limit",
+      "article_version": "1.0.0",
+      "context": {
+        "channel": "mobile",
+        "amount": "90"
+      },
+      "is_law_only": false,
+      "is_article_ref": true,
+      "canonical_string": "dfl://L:law.transfer.security;LV:1.2.0;A:art.transfer.limit;AV:1.0.0#C:amount=90;channel=mobile"
+    }
+  },
+  "article": {
+    "law_id": "law.transfer.security",
+    "article_id": "art.transfer.limit",
+    "version": "1.0.0",
+    "article_type": "constraint",
+    "title": "Transfer amount limit",
+    "content": "Amount must be at most 100.",
+    "status": "active",
+    "created_tps": "TPS.y29.M01.W01.D1.H00.m00",
+    "conditions": [
+      {
+        "field": "amount",
+        "operator": "<=",
+        "value": 100
+      }
+    ]
+  },
+  "evaluations": [
+    {
+      "context": {
+        "amount": 90
+      },
+      "result": {
+        "decision": "allow",
+        "reason": "Law evaluation permitted execution",
+        "explanation": "art.transfer.limit (constraint)",
+        "final_decision": "PERMIT",
+        "denied": [],
+        "permitted": [
+          {
+            "article_id": "art.transfer.limit",
+            "article_type": "constraint",
+            "decision": "PERMIT",
+            "reason": "All conditions satisfied"
+          }
+        ],
+        "required": [],
+        "applicable": [
+          {
+            "article_id": "art.transfer.limit",
+            "article_type": "constraint",
+            "decision": "PERMIT",
+            "reason": "All conditions satisfied"
+          }
+        ],
+        "raw": {
+          "final_decision": "PERMIT",
+          "results": [
+            {
+              "decision": "PERMIT",
+              "article_id": "art.transfer.limit",
+              "article_type": "constraint",
+              "traces": [
+                {
+                  "field": "amount",
+                  "operator": "<=",
+                  "expected": 100,
+                  "actual": 90,
+                  "result": true
+                }
+              ],
+              "reason": "All conditions satisfied"
+            }
+          ],
+          "denied": [],
+          "permitted": [
+            {
+              "decision": "PERMIT",
+              "article_id": "art.transfer.limit",
+              "article_type": "constraint",
+              "traces": [
+                {
+                  "field": "amount",
+                  "operator": "<=",
+                  "expected": 100,
+                  "actual": 90,
+                  "result": true
+                }
+              ],
+              "reason": "All conditions satisfied"
+            }
+          ],
+          "obligations": []
+        }
+      }
+    },
+    {
+      "context": {
+        "amount": 150
+      },
+      "result": {
+        "decision": "deny",
+        "reason": "One or more law articles denied execution",
+        "explanation": "art.transfer.limit (constraint)",
+        "final_decision": "DENY",
+        "denied": [
+          {
+            "article_id": "art.transfer.limit",
+            "article_type": "constraint",
+            "decision": "DENY",
+            "reason": "One or more conditions failed"
+          }
+        ],
+        "permitted": [],
+        "required": [],
+        "applicable": [
+          {
+            "article_id": "art.transfer.limit",
+            "article_type": "constraint",
+            "decision": "DENY",
+            "reason": "One or more conditions failed"
+          }
+        ],
+        "raw": {
+          "final_decision": "DENY",
+          "results": [
+            {
+              "decision": "DENY",
+              "article_id": "art.transfer.limit",
+              "article_type": "constraint",
+              "traces": [
+                {
+                  "field": "amount",
+                  "operator": "<=",
+                  "expected": 100,
+                  "actual": 150,
+                  "result": false
+                }
+              ],
+              "reason": "One or more conditions failed"
+            }
+          ],
+          "denied": [
+            {
+              "decision": "DENY",
+              "article_id": "art.transfer.limit",
+              "article_type": "constraint",
+              "traces": [
+                {
+                  "field": "amount",
+                  "operator": "<=",
+                  "expected": 100,
+                  "actual": 150,
+                  "result": false
+                }
+              ],
+              "reason": "One or more conditions failed"
+            }
+          ],
+          "permitted": [],
+          "obligations": []
+        }
+      }
+    }
+  ]
+}

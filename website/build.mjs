@@ -1,0 +1,33 @@
+import { mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { join, resolve } from 'node:path';
+import { pages, escape } from './pages.mjs';
+
+export const root = fileURLToPath(new URL('./', import.meta.url));
+export const output = join(root, 'dist');
+export const origin = 'https://dfl.openat.nextera.one';
+const examples = JSON.parse(await readFile(join(root, 'examples.json')));
+export const routes = pages(examples);
+const navigation = [['/','DFL'],['/spec/','Specification'],['/articles/','Articles'],['/coordinates/','Coordinates'],['/integration/','Integration']];
+function document(page, noindex = false) {
+  return `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(page.title)} · Open@Nextera</title><meta name="description" content="${escape(page.description)}"><meta name="color-scheme" content="light dark">${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${origin}${page.path}">`}<link rel="stylesheet" href="/styles.css"><script src="/theme.js" defer></script><link rel="alternate https://opp.openat.nextera.one/relations/project/" type="application/json" title="OPP project record" href="/opp.json"></head>
+<body><a class="skip" href="#main">Skip to content</a><header><div class="header-inner"><a class="brand" href="/" aria-label="DFL home"><span class="mark" aria-hidden="true">DFL</span><span>Digital Fabric Law</span></a><button id="theme" type="button" hidden aria-label="Switch color theme">Theme</button></div><nav aria-label="Main">${navigation.map(([url,label])=>`<a href="${url}"${url===page.path?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
+<main id="main">${page.body}</main><footer><a href="https://openat.nextera.one/">Open@Nextera directory</a><a href="/history/">History &amp; status</a><a href="/license/">License &amp; source</a><a href="/opp.json">OPP record</a><p>DFL · versioned application rules · experimental reference work</p></footer></body></html>\n`;
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  await rm(output, { recursive: true, force: true });
+  await mkdir(output, { recursive: true });
+  for (const page of routes) {
+    const directory = join(output, page.path);
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, 'index.html'), document(page));
+  }
+  await writeFile(join(output, '404.html'), document({path:'/404.html',title:'Page not found',description:'Return to the DFL documentation.',body:'<h1>Page not found.</h1><p>Explore the <a href="/">DFL reference</a> or <a href="https://openat.nextera.one/">Open@Nextera directory</a>.</p>'},true));
+  for (const name of ['styles.css','theme.js','opp.json']) await copyFile(join(root,name),join(output,name));
+  await writeFile(join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
+  await writeFile(join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(p=>`<url><loc>${origin}${p.path}</loc></url>`).join('')}</urlset>\n`);
+  await writeFile(join(output,'llms.txt'),'# DFL — Digital Fabric Law\n\nNextera OpenAct DFL describes versioned application laws and articles, dfl:// references and condition evaluation. Experimental reference work; consumers configure intent mapping and enforcement. This host serves documentation and an OPP record, not a live law service.\n\n'+routes.map(p=>`- [${p.title}](${origin}${p.path}): ${p.description}`).join('\n')+`\n- [Project record](${origin}/opp.json)\n- [Public source](https://github.com/nextera-one/openact-dfl)\n\nLicense declaration unverified; OPP license is null. DFL-1.0.0 is a specification label, not an umbrella package release.\n`);
+  console.log(`Built ${routes.length} routes and a closed 14-file static presence.`);
+}

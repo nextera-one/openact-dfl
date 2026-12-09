@@ -1,5 +1,14 @@
 # OpenAct DFL Monorepo
 
+DFL — Digital Fabric Law gives application laws and articles versioned
+`dfl://` references. A consuming application maps intents to articles, supplies
+context and enforces the evaluator's decision.
+
+Documentation: **https://dfl.openat.nextera.one/** ·
+[OPP project record](https://dfl.openat.nextera.one/opp.json).
+The authored presence in [`website/`](website/README.md) publishes documentation
+only; it does not deploy a registry, law server or enforcement policy.
+
 ## Current maintenance scope
 
 Retain the practical policy DSL parser/evaluator and its existing types, client, server and CLI contracts as an experiment driven by application rules.
