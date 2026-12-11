@@ -32,10 +32,11 @@ its exact dependencies, build the sibling DFL source, run its tests and verify
 the signed output against the explicitly selected run public key. Regenerate the
 snapshot only after those checks pass; never include private signing keys.
 
-The reviewed specification label is `DFL-1.0.0`; five source packages declare
-`0.1.2`, independently of root workspace metadata. There is no umbrella release
-or new SDK publication. Repository/package/documentation license evidence was
-absent, so OPP `payload.license` is null and the site assigns no new grant.
+The reviewed specification label is `DFL-1.0.0`; the earlier source snapshot has
+independent package versions rather than an umbrella release. The owner grants
+MIT for the authored DFL project; `LICENSE-MIT.txt` reproduces the reviewed
+repository license verbatim and OPP `payload.license` is `MIT`. Dependency terms
+remain separate; no package publication is inferred from this metadata update.
 
 The checked-in final OPP record is prepared for publication. Root deployment
 must first verify this host and its exact record over trusted HTTPS before the

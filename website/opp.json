@@ -15,7 +15,7 @@
       "license": "https://dfl.openat.nextera.one/license/",
       "source": "https://github.com/nextera-one/openact-dfl"
     },
-    "license": null,
+    "license": "MIT",
     "release_status": "experimental",
     "deployment_status": "published"
   }

@@ -27,10 +27,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     await writeFile(join(directory, 'index.html'), document(page));
   }
   await writeFile(join(output, '404.html'), document({path:'/404.html',title:'Page not found',description:'Return to the DFL documentation.',body:'<h1>Page not found.</h1><p>Explore the <a href="/">DFL reference</a> or <a href="https://openat.nextera.one/">Open@Nextera directory</a>.</p>'},true));
-  for (const name of ['styles.css','theme.js','opp.json']) await copyFile(join(root,name),join(output,name));
+  for (const name of ['styles.css','theme.js','opp.json','LICENSE-MIT.txt']) await copyFile(join(root,name),join(output,name));
   await copyFile(join(root, 'intent-example.json'), join(output, 'examples/intent-article/record.json'));
   await writeFile(join(output,'robots.txt'),`User-agent: *\nAllow: /\nSitemap: ${origin}/sitemap.xml\n`);
   await writeFile(join(output,'sitemap.xml'),`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${routes.map(p=>`<url><loc>${origin}${p.path}</loc></url>`).join('')}</urlset>\n`);
-  await writeFile(join(output,'llms.txt'),'# DFL — Digital Fabric Law\n\nNextera OpenAct DFL describes versioned application laws and articles, dfl:// references and condition evaluation. Experimental reference work; consumers configure intent mapping and enforcement. This host serves documentation and an OPP record, not a live law service.\n\n'+routes.map(p=>`- [${p.title}](${origin}${p.path}): ${p.description}`).join('\n')+`\n- [Project record](${origin}/opp.json)\n- [Public source](https://github.com/nextera-one/openact-dfl)\n\nLicense declaration unverified; OPP license is null. DFL-1.0.0 is a specification label, not an umbrella package release.\n`);
-  console.log(`Built ${routes.length} routes and a closed 16-file static presence.`);
+  await writeFile(join(output,'llms.txt'),'# DFL — Digital Fabric Law\n\nNextera OpenAct DFL describes versioned application laws and articles, dfl:// references and condition evaluation. Experimental reference work; consumers configure intent mapping and enforcement. This host serves documentation and an OPP record, not a live law service.\n\n'+routes.map(p=>`- [${p.title}](${origin}${p.path}): ${p.description}`).join('\n')+`\n- [Project record](${origin}/opp.json)\n- [Public source](https://github.com/nextera-one/openact-dfl)\n\nThe authored DFL project is licensed MIT; upstream dependencies retain their own terms. DFL-1.0.0 is a specification label, not an umbrella package release.\n`);
+  console.log(`Built ${routes.length} routes and a closed 17-file static presence.`);
 }

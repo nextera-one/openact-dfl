@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { root, output, origin, routes } from './build.mjs';
 import { sourceExamples } from './probe-examples.mjs';
 
-const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt'].sort();
+const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt'].sort();
 async function files(directory, prefix = '') {
   const result = [];
   for (const entry of await readdir(directory)) {
@@ -59,7 +59,7 @@ test('all local links and fragments resolve; documentation pages cannot submit a
   }
 });
 
-test('canonical OPP bytes identify an experimental public-source project without invented license or release', async () => {
+test('canonical OPP bytes identify owner-granted MIT without changing maturity or release', async () => {
   const original = await readFile(join(root,'opp.json'));
   assert.deepEqual(await readFile(join(output,'opp.json')),original);
   const record = JSON.parse(original);
@@ -67,7 +67,7 @@ test('canonical OPP bytes identify an experimental public-source project without
   assert.equal(record.id,'urn:opp:project:nextera-one:openact-dfl');
   assert.equal(record.payload.links.home,origin + '/');
   assert.equal(record.payload.links.source,'https://github.com/nextera-one/openact-dfl');
-  assert.equal(record.payload.license,null);
+  assert.equal(record.payload.license,'MIT');
   assert.equal(record.payload.release_status,'experimental');
   assert.equal(record.payload.deployment_status,'published');
   assert.equal(record.version,undefined);
@@ -119,7 +119,10 @@ test('integration and license pages retain the key source boundaries', async () 
   assert.match(coordinates, /legacy/i);
   assert.ok(coordinates.includes('remain strings'));
   const license = await readFile(join(output,'license/index.html'),'utf8');
-  assert.ok(license.includes('No new software or documentation license'));
+  assert.ok(license.includes('DFL is licensed under MIT.'));
+  assert.ok(license.includes('Dependency licenses, upstream notices'));
+  assert.deepEqual(await readFile(join(output,'LICENSE-MIT.txt')),await readFile(join(root,'LICENSE-MIT.txt')));
+  assert.match(await readFile(join(output,'LICENSE-MIT.txt'),'utf8'),/Copyright \(c\) Nextera\.one/);
   const notfound = await readFile(join(output,'404.html'),'utf8');
   assert.ok(notfound.includes('name="robots" content="noindex"'));
 });
