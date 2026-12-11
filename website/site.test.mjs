@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { root, output, origin, routes } from './build.mjs';
 import { sourceExamples } from './probe-examples.mjs';
 
-const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt'].sort();
+const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt','openat-reading.css','openat-reading.js'].sort();
 async function files(directory, prefix = '') {
   const result = [];
   for (const entry of await readdir(directory)) {
@@ -31,19 +31,19 @@ test('all eight routes have a single canonical, useful no-JS content and accessi
     assert.ok(html.includes('<a class="skip" href="#main">Skip to content</a>'));
     assert.ok(html.includes('id="main"'));
     assert.ok(html.includes('aria-label="Main"'));
-    assert.ok(html.includes('aria-label="Switch color theme"'));
-    assert.ok(html.includes('id="theme" type="button" hidden'));
+    assert.ok(html.includes('data-openat-theme'));
+    assert.ok(html.includes('data-openat-reading'));
     assert.ok(html.includes('rel="alternate https://opp.openat.nextera.one/relations/project/" type="application/json"'));
     assert.ok(html.length > 2000);
-    assert.equal((html.match(/<script src=/g)||[]).length,1);
-    assert.ok(html.includes('<script src="/theme.js" defer></script>'));
+    assert.equal((html.match(/data-openat-reading-script/g)||[]).length,1);
+    assert.ok(/src="\/openat-reading\.js\?v=[a-f0-9]{12}"/.test(html));
   }
 });
 
 test('all local links and fragments resolve; documentation pages cannot submit actions', async () => {
   for (const name of expected.filter(v=>v.endsWith('.html'))) {
     const html = await readFile(join(output,name),'utf8');
-    assert.doesNotMatch(html,/<form\b|<iframe\b|on(?:click|submit)=|https:\/\/[^" ]+\.js[" ]/i);
+    assert.doesNotMatch(withoutAppearance(html),/<form\b|<iframe\b|on(?:click|submit)=|https:\/\/[^" ]+\.js[" ]/i);
     for (const [,raw] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
       if (raw.startsWith('https:')) continue;
       assert.ok(raw.startsWith('/') || raw.startsWith('#'),raw);
@@ -77,9 +77,9 @@ test('canonical OPP bytes identify owner-granted MIT without changing maturity o
 test('documented examples equal unchanged local source results; source never ships', async () => {
   assert.deepEqual(JSON.parse(JSON.stringify(await sourceExamples())),JSON.parse(await readFile(join(root,'examples.json'),'utf8')));
   assert.ok(expected.every(name=>!name.includes('sdk')&&!name.endsWith('.ts')&&!name.endsWith('.map')));
-  const script = await readFile(join(output,'theme.js'),'utf8');
+  const script = await readFile(join(output,'openat-reading.js'),'utf8');
   assert.doesNotMatch(script,/fetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|https?:|import\s/);
-  assert.ok(script.includes("'dfl-color-theme'"));
+  assert.ok(script.includes("'openat-theme'"));
 });
 
 test('discovery lists exactly the eight canonical documentation routes', async () => {
@@ -126,3 +126,11 @@ test('integration and license pages retain the key source boundaries', async () 
   const notfound = await readFile(join(output,'404.html'),'utf8');
   assert.ok(notfound.includes('name="robots" content="noindex"'));
 });
+
+function withoutAppearance(html){
+ assert.match(html,/data-theme="light"/);assert.match(html,/data-reading="false"/);
+ assert.equal((html.match(/data-openat-theme(?=\s|>)/g)||[]).length,1);
+ assert.equal((html.match(/data-openat-reading(?=\s|>)/g)||[]).length,1);
+ assert.equal((html.match(/data-openat-js-notice/g)||[]).length,1);
+ return html.replace(/<script data-openat-reading-script src="\/(?:adapters\/)?openat-reading\.js\?v=[a-f0-9]{12}"><\/script>/g,'');
+}

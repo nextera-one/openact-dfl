@@ -19,12 +19,11 @@ node website/build.mjs
 node --test website/site.test.mjs
 ```
 
-`build.mjs` emits only the closed 16-file `website/dist` root: eight HTML routes,
-a 404 document, one stylesheet, the small theme script, OPP record, robots,
+`build.mjs` emits only the closed static `website/dist` root: eight HTML routes,
+a 404 document, site and reading stylesheets, the shared appearance controller and retained compatibility script, OPP record, robots,
 sitemap and llms discovery text, plus the signed example JSON. Examples are
 recorded local runs; no SDK, server code, source archive, manifest lock, private configuration
-or network evaluator is exported. Every page works without JavaScript. The only
-script switches the local color theme and stores that preference on this host.
+or network evaluator is exported. Every page works without JavaScript. The appearance controller switches local color and reading preferences on this host.
 
 The checked-in `intent-example.json` is the exact public output of the executable
 example under `examples/intent-article`. Follow that directory's README to install
@@ -42,3 +41,7 @@ The checked-in final OPP record is prepared for publication. Root deployment
 must first verify this host and its exact record over trusted HTTPS before the
 Open@Nextera index or brand advertises it as published. Source commits alone do
 not satisfy that deployment gate.
+
+## Appearance controls
+
+All current pages use the shared self-hosted Openat controller: light by default, explicit dark mode, and a local reading preference. The appearance choice stays on this origin; no tracking or external request is added. Core documentation remains readable without JavaScript. Mutable stylesheet/controller links carry content hashes.
