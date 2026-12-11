@@ -4,7 +4,9 @@
   "private": true,
   "type": "module",
   "description": "Local DFL article mapping using real AXIS admission sensors and signed OpenLogs records",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "start": "node run.mjs",
     "generate": "node run.mjs --write",
@@ -16,5 +18,6 @@
     "@nextera.one/openact-dfl-sdk": "file:../../packages/dfl-sdk",
     "@nextera.one/openact-dfl-types": "file:../../packages/dfl-types",
     "reflect-metadata": "0.2.2"
-  }
+  },
+  "license": "MIT"
 }

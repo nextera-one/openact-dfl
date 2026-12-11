@@ -24,8 +24,9 @@ The [documentation example](https://dfl.openat.nextera.one/examples/intent-artic
 publishes a recorded run and local reproduction instructions.
 
 [TPS compatibility](docs/TPS-COMPATIBILITY.md) describes the bounded current
-time forms and preserved legacy behavior. These are unreleased source changes;
-no SDK package versions or production enforcement settings are changed.
+time forms and preserved legacy behavior. The library/tool packages carry their
+own version0.1.3 and MIT notices; SDK behavior additionally includes bounded TPS
+compatibility and evaluator helpers. No production enforcement settings change.
 
 This repository is split into separate projects:
 
@@ -45,9 +46,21 @@ npm run dev:server
 npm run dev:landing
 ```
 
-## Publish & Install
+## Package preparation
 
-```bash
-./scripts/publish-all.sh
-./scripts/install-published.sh 0.1.2
-```
+The types package precedes the SDK; client, server and CLI follow the SDK. Build
+and inspect each scoped artifact before publication. Package versions and legal
+payloads are independent of the DFL specification version. The repository does
+not provide the older publish/install shell helpers referenced in earlier docs.
+
+## License
+
+The authored DFL project is licensed [MIT](LICENSE), as granted by its owner.
+Upstream packages retain their own licenses and notices; this grant does not
+relicense dependencies. The public website’s license record is updated separately.
+
+The reference server no longer automatically installs the unavailable legacy
+`@nextera.one/openlogs` package. Its retained manual adapter guesses logging
+methods and otherwise prints to the console. It is not a verified signed
+OpenLogs SDK integration. The bounded intent/article example separately uses the
+real pinned `@nextera.one/openlogs-sdk`; no replacement API or alias is invented.

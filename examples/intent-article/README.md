@@ -114,5 +114,6 @@ TPS compatibility and temporal validation use the current sibling SDK. This
 example checks a fixed Gregorian point, without claiming native-calendar or
 cross-calendar coverage beyond the SDK's separate tests.
 
-Repository license evidence remains as documented by DFL's license page. This
-example assigns no new license or authority; dependency terms remain separate.
+The authored DFL project and this example are licensed MIT; see the repository
+[LICENSE](../../LICENSE). Upstream dependency terms remain separate. Licensing
+does not establish application authority or deploy an enforcement service.

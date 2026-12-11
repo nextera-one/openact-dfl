@@ -1,18 +1,20 @@
 {
   "name": "@nextera.one/openact-dfl-sdk",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "OpenAct DFL SDK: parser, serializer, validator, builders",
   "type": "module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE"
   ],
   "publishConfig": {
     "access": "public"
   },
   "dependencies": {
-    "@nextera.one/openact-dfl-types": "^0.1.0"
+    "@nextera.one/openact-dfl-types": "^0.1.3"
   },
   "optionalDependencies": {
     "@nextera.one/tps-standard": "0.8.0"
@@ -22,6 +24,8 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "npm run build --workspace @nextera.one/openact-dfl-types && npm run build && node --test test/tps-compat.test.mjs"
-  }
+    "test": "npm run build --workspace @nextera.one/openact-dfl-types && npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "license": "MIT"
 }
