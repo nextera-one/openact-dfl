@@ -1,3 +1,4 @@
+import {pageMetadata} from './seo.mjs';
 import { mkdir, readFile, writeFile, rm, copyFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { join, resolve } from 'node:path';
@@ -12,7 +13,7 @@ export const routes = pages(examples, intentExample);
 const navigation = [['/','DFL'],['/spec/','Specification'],['/articles/','Articles'],['/coordinates/','Coordinates'],['/integration/','Integration'],['/examples/intent-article/','Example']];
 function document(page, noindex = false) {
   return `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(page.title)} · Open@Nextera</title><meta name="description" content="${escape(page.description)}"><meta name="color-scheme" content="light dark">${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${origin}${page.path}">`}<link rel="stylesheet" href="/styles.css"><script src="/theme.js" defer></script><link rel="alternate https://opp.openat.nextera.one/relations/project/" type="application/json" title="OPP project record" href="/opp.json"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${escape(page.title)} · Open@Nextera</title><meta name="description" content="${escape(page.description)}"><meta name="color-scheme" content="light dark">${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${origin}${page.path}">`}${pageMetadata({siteURL:origin+'/',url:origin+page.path,title:page.title+' · Open@Nextera',description:page.description,siteName:'DFL — Digital Fabric Law',noindex})}<link rel="stylesheet" href="/styles.css"><script src="/theme.js" defer></script><link rel="alternate https://opp.openat.nextera.one/relations/project/" type="application/json" title="OPP project record" href="/opp.json"></head>
 <body><a class="skip" href="#main">Skip to content</a><header><div class="header-inner"><a class="brand" href="/" aria-label="DFL home"><span class="mark" aria-hidden="true">DFL</span><span>Digital Fabric Law</span></a><button id="theme" type="button" hidden aria-label="Switch color theme">Theme</button></div><nav aria-label="Main">${navigation.map(([url,label])=>`<a href="${url}"${url===page.path?' aria-current="page"':''}>${label}</a>`).join('')}</nav></header>
 <main id="main">${page.body}</main><footer><a href="https://openat.nextera.one/">Open@Nextera directory</a><a href="/history/">History &amp; status</a><a href="/license/">License &amp; source</a><a href="/opp.json">OPP record</a><p>DFL · versioned application rules · experimental reference work</p></footer></body></html>\n`;
 }

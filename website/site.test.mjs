@@ -35,7 +35,7 @@ test('all eight routes have a single canonical, useful no-JS content and accessi
     assert.ok(html.includes('id="theme" type="button" hidden'));
     assert.ok(html.includes('rel="alternate https://opp.openat.nextera.one/relations/project/" type="application/json"'));
     assert.ok(html.length > 2000);
-    assert.equal((html.match(/<script /g)||[]).length,1);
+    assert.equal((html.match(/<script src=/g)||[]).length,1);
     assert.ok(html.includes('<script src="/theme.js" defer></script>'));
   }
 });
