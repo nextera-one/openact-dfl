@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "public_packages": [
+    {
+      "name": "@nextera.one/axis-server-sdk",
+      "version": "3.0.0",
+      "integrity": "sha512-CNuR2evCHbt5VVL9EFEzZTOAfY4nn6sbgXCZ1VfifpWEpnb6tBFICZloiYOvNCRkuZ1p2EboAFIMKWXV3bzlLw==",
+      "registry": "https://registry.npmjs.org/",
+      "evidence": "npm view exact metadata and downloaded public tarball integrity check",
+      "tarball_sha256": "8d1e2c88aba19a7bb577986d188af974f3c1730920c95468ce4ff832dce19b9b"
+    },
+    {
+      "name": "@nextera.one/openlogs-sdk",
+      "version": "2.2.0",
+      "integrity": "sha512-+8xLKRcO7Xc4rsC05SuC0vVNIX8jyX03pia8o0v2gAz3FG/4nM7RRhX+BFxBTVXn0QzVme22WR5WwDAxZLEkvQ==",
+      "registry": "https://registry.npmjs.org/",
+      "evidence": "npm view exact metadata and downloaded public tarball integrity check",
+      "tarball_sha256": "1ff73c4b742935b17d2b76c293590feb7783b6deee26fe0cd21253bf5ef1a3cc"
+    },
+    {
+      "name": "reflect-metadata",
+      "version": "0.2.2",
+      "integrity": "sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==",
+      "registry": "https://registry.npmjs.org/",
+      "evidence": "npm view metadata; exact locked install will verify integrity"
+    }
+  ],
+  "local_dfl": "Real sibling source packages built by the root workspace. Not the independently published0.1.2 evaluator and not a new package release.",
+  "api_scope": "AXIS3.0.0 published /sensors LawArticlePresenceSensor(strict, no exemptions) and LawEvaluationSensor; local sensors only, no frame decoder, transport or server.",
+  "node_packaging": "Verified on Node24.12.0: actual published CommonJS entrypoints required through createRequire; named AXIS sensor ESM exports and OpenLogs TPS0.7 ESM path do not load as advertised. No third-party file patched."
+}

@@ -1,0 +1,491 @@
+{
+  "format": "dfl-intent-article-example/1",
+  "scope": "Local AXIS sensor admission, DFL evaluation and OpenLogs recording; no frame decoding, network service or real operation.",
+  "fixtureTime": "Fixed example time; not a trusted-clock assertion.",
+  "publicKeyHex": "1babaae521c9c74863de7025c41eb087a271d080df2c8eaeda0c5352c9b4d3b2",
+  "finalCounter": 3,
+  "records": [
+    {
+      "entry": {
+        "spec": "openlogs.v2",
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FA0",
+        "actor": "example:operator",
+        "tps": "tps://L:-@T:greg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+        "event": "dfl.intent.decision",
+        "data": {
+          "caseId": "allowed",
+          "intent": "fixture.counter.add",
+          "requestedAmount": 3,
+          "lawRef": "dfl://L:law.fixture.counter;LV:1.0.0;A:art.counter.increment_limit;AV:1.0.0@T:T%3Agreg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+          "outcome": "allow",
+          "reason": "article_permitted",
+          "actionExecuted": true,
+          "counterBefore": 0,
+          "counterAfter": 3,
+          "sensors": {
+            "presence": {
+              "action": "ALLOW",
+              "meta": {
+                "lawArticles": 1
+              }
+            },
+            "evaluation": {
+              "allow": true,
+              "riskScore": 0,
+              "reasons": [
+                "Law evaluation permitted execution"
+              ],
+              "tags": {
+                "lawDecision": "allow",
+                "lawApplicableArticles": 1
+              },
+              "meta": {
+                "decision": "allow",
+                "reason": "Law evaluation permitted execution",
+                "explanation": "art.counter.increment_limit (constraint)",
+                "final_decision": "PERMIT",
+                "denied": [],
+                "permitted": [
+                  {
+                    "article_id": "art.counter.increment_limit",
+                    "article_type": "constraint",
+                    "decision": "PERMIT",
+                    "reason": "All conditions satisfied"
+                  }
+                ],
+                "required": [],
+                "applicable": [
+                  {
+                    "article_id": "art.counter.increment_limit",
+                    "article_type": "constraint",
+                    "decision": "PERMIT",
+                    "reason": "All conditions satisfied"
+                  }
+                ],
+                "raw": {
+                  "final_decision": "PERMIT",
+                  "results": [
+                    {
+                      "decision": "PERMIT",
+                      "article_id": "art.counter.increment_limit",
+                      "article_type": "constraint",
+                      "traces": [
+                        {
+                          "field": "amount",
+                          "operator": ">=",
+                          "expected": 1,
+                          "actual": 3,
+                          "result": true
+                        },
+                        {
+                          "field": "amount",
+                          "operator": "<=",
+                          "expected": 5,
+                          "actual": 3,
+                          "result": true
+                        }
+                      ],
+                      "reason": "All conditions satisfied"
+                    }
+                  ],
+                  "denied": [],
+                  "permitted": [
+                    {
+                      "decision": "PERMIT",
+                      "article_id": "art.counter.increment_limit",
+                      "article_type": "constraint",
+                      "traces": [
+                        {
+                          "field": "amount",
+                          "operator": ">=",
+                          "expected": 1,
+                          "actual": 3,
+                          "result": true
+                        },
+                        {
+                          "field": "amount",
+                          "operator": "<=",
+                          "expected": 5,
+                          "actual": 3,
+                          "result": true
+                        }
+                      ],
+                      "reason": "All conditions satisfied"
+                    }
+                  ],
+                  "obligations": []
+                }
+              }
+            }
+          },
+          "evaluation": {
+            "decision": "allow",
+            "reason": "Law evaluation permitted execution",
+            "explanation": "art.counter.increment_limit (constraint)",
+            "final_decision": "PERMIT",
+            "denied": [],
+            "permitted": [
+              {
+                "article_id": "art.counter.increment_limit",
+                "article_type": "constraint",
+                "decision": "PERMIT",
+                "reason": "All conditions satisfied"
+              }
+            ],
+            "required": [],
+            "applicable": [
+              {
+                "article_id": "art.counter.increment_limit",
+                "article_type": "constraint",
+                "decision": "PERMIT",
+                "reason": "All conditions satisfied"
+              }
+            ],
+            "raw": {
+              "final_decision": "PERMIT",
+              "results": [
+                {
+                  "decision": "PERMIT",
+                  "article_id": "art.counter.increment_limit",
+                  "article_type": "constraint",
+                  "traces": [
+                    {
+                      "field": "amount",
+                      "operator": ">=",
+                      "expected": 1,
+                      "actual": 3,
+                      "result": true
+                    },
+                    {
+                      "field": "amount",
+                      "operator": "<=",
+                      "expected": 5,
+                      "actual": 3,
+                      "result": true
+                    }
+                  ],
+                  "reason": "All conditions satisfied"
+                }
+              ],
+              "denied": [],
+              "permitted": [
+                {
+                  "decision": "PERMIT",
+                  "article_id": "art.counter.increment_limit",
+                  "article_type": "constraint",
+                  "traces": [
+                    {
+                      "field": "amount",
+                      "operator": ">=",
+                      "expected": 1,
+                      "actual": 3,
+                      "result": true
+                    },
+                    {
+                      "field": "amount",
+                      "operator": "<=",
+                      "expected": 5,
+                      "actual": 3,
+                      "result": true
+                    }
+                  ],
+                  "reason": "All conditions satisfied"
+                }
+              ],
+              "obligations": []
+            },
+            "context": {
+              "actorId": "example:operator",
+              "intent": "fixture.counter.add"
+            }
+          }
+        }
+      },
+      "hash": "41d9e8b53dd75f8efe552fbf47f3fcf23855f4afc9100897abbc7d15ed93840e",
+      "prev_hash": null,
+      "sig": {
+        "alg": "ed25519",
+        "publicKeyHex": "1babaae521c9c74863de7025c41eb087a271d080df2c8eaeda0c5352c9b4d3b2",
+        "sigHex": "b92b215a1201242290d44403df2d23226dd26327ad272126bf4899d71a0dda6298a635a17cc580917632e9636ae12c5e9a1b66af484f304c30b4ac67e6cbef08",
+        "kid": "example-run-key"
+      }
+    },
+    {
+      "entry": {
+        "spec": "openlogs.v2",
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FA1",
+        "actor": "example:operator",
+        "tps": "tps://L:-@T:greg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+        "event": "dfl.intent.decision",
+        "data": {
+          "caseId": "denied",
+          "intent": "fixture.counter.add",
+          "requestedAmount": 30,
+          "lawRef": "dfl://L:law.fixture.counter;LV:1.0.0;A:art.counter.increment_limit;AV:1.0.0@T:T%3Agreg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+          "outcome": "deny",
+          "reason": "article_denied",
+          "actionExecuted": false,
+          "counterBefore": 3,
+          "counterAfter": 3,
+          "sensors": {
+            "presence": {
+              "action": "ALLOW",
+              "meta": {
+                "lawArticles": 1
+              }
+            },
+            "evaluation": {
+              "action": "DENY",
+              "code": "LAW_DENIED",
+              "reason": "One or more law articles denied execution | art.counter.increment_limit (constraint)",
+              "meta": {
+                "lawDecision": "deny",
+                "evaluation": {
+                  "decision": "deny",
+                  "reason": "One or more law articles denied execution",
+                  "explanation": "art.counter.increment_limit (constraint)",
+                  "final_decision": "DENY",
+                  "denied": [
+                    {
+                      "article_id": "art.counter.increment_limit",
+                      "article_type": "constraint",
+                      "decision": "DENY",
+                      "reason": "One or more conditions failed"
+                    }
+                  ],
+                  "permitted": [],
+                  "required": [],
+                  "applicable": [
+                    {
+                      "article_id": "art.counter.increment_limit",
+                      "article_type": "constraint",
+                      "decision": "DENY",
+                      "reason": "One or more conditions failed"
+                    }
+                  ],
+                  "raw": {
+                    "final_decision": "DENY",
+                    "results": [
+                      {
+                        "decision": "DENY",
+                        "article_id": "art.counter.increment_limit",
+                        "article_type": "constraint",
+                        "traces": [
+                          {
+                            "field": "amount",
+                            "operator": ">=",
+                            "expected": 1,
+                            "actual": 30,
+                            "result": true
+                          },
+                          {
+                            "field": "amount",
+                            "operator": "<=",
+                            "expected": 5,
+                            "actual": 30,
+                            "result": false
+                          }
+                        ],
+                        "reason": "One or more conditions failed"
+                      }
+                    ],
+                    "denied": [
+                      {
+                        "decision": "DENY",
+                        "article_id": "art.counter.increment_limit",
+                        "article_type": "constraint",
+                        "traces": [
+                          {
+                            "field": "amount",
+                            "operator": ">=",
+                            "expected": 1,
+                            "actual": 30,
+                            "result": true
+                          },
+                          {
+                            "field": "amount",
+                            "operator": "<=",
+                            "expected": 5,
+                            "actual": 30,
+                            "result": false
+                          }
+                        ],
+                        "reason": "One or more conditions failed"
+                      }
+                    ],
+                    "permitted": [],
+                    "obligations": []
+                  }
+                }
+              }
+            }
+          },
+          "evaluation": {
+            "decision": "deny",
+            "reason": "One or more law articles denied execution",
+            "explanation": "art.counter.increment_limit (constraint)",
+            "final_decision": "DENY",
+            "denied": [
+              {
+                "article_id": "art.counter.increment_limit",
+                "article_type": "constraint",
+                "decision": "DENY",
+                "reason": "One or more conditions failed"
+              }
+            ],
+            "permitted": [],
+            "required": [],
+            "applicable": [
+              {
+                "article_id": "art.counter.increment_limit",
+                "article_type": "constraint",
+                "decision": "DENY",
+                "reason": "One or more conditions failed"
+              }
+            ],
+            "raw": {
+              "final_decision": "DENY",
+              "results": [
+                {
+                  "decision": "DENY",
+                  "article_id": "art.counter.increment_limit",
+                  "article_type": "constraint",
+                  "traces": [
+                    {
+                      "field": "amount",
+                      "operator": ">=",
+                      "expected": 1,
+                      "actual": 30,
+                      "result": true
+                    },
+                    {
+                      "field": "amount",
+                      "operator": "<=",
+                      "expected": 5,
+                      "actual": 30,
+                      "result": false
+                    }
+                  ],
+                  "reason": "One or more conditions failed"
+                }
+              ],
+              "denied": [
+                {
+                  "decision": "DENY",
+                  "article_id": "art.counter.increment_limit",
+                  "article_type": "constraint",
+                  "traces": [
+                    {
+                      "field": "amount",
+                      "operator": ">=",
+                      "expected": 1,
+                      "actual": 30,
+                      "result": true
+                    },
+                    {
+                      "field": "amount",
+                      "operator": "<=",
+                      "expected": 5,
+                      "actual": 30,
+                      "result": false
+                    }
+                  ],
+                  "reason": "One or more conditions failed"
+                }
+              ],
+              "permitted": [],
+              "obligations": []
+            },
+            "context": {
+              "actorId": "example:operator",
+              "intent": "fixture.counter.add"
+            }
+          }
+        }
+      },
+      "hash": "428fdc394257037f37e4b10ac91d8f2d6acb1f7d87350fef319168ba9aba4cf6",
+      "prev_hash": "41d9e8b53dd75f8efe552fbf47f3fcf23855f4afc9100897abbc7d15ed93840e",
+      "sig": {
+        "alg": "ed25519",
+        "publicKeyHex": "1babaae521c9c74863de7025c41eb087a271d080df2c8eaeda0c5352c9b4d3b2",
+        "sigHex": "96b3cbf333aa622ece0b3329f2adf3e18f97abce5558770729c77705249a7f5ccd306c3b49759ab0a2d857df03364f48220a27038bc15d6af8e6dcae4cfcb90b",
+        "kid": "example-run-key"
+      }
+    },
+    {
+      "entry": {
+        "spec": "openlogs.v2",
+        "id": "01ARZ3NDEKTSV4RRFFQ69G5FA2",
+        "actor": "example:operator",
+        "tps": "tps://L:-@T:greg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+        "event": "dfl.intent.decision",
+        "data": {
+          "caseId": "missing-mapping",
+          "intent": "fixture.counter.unmapped",
+          "requestedAmount": 1,
+          "lawRef": null,
+          "outcome": "deny",
+          "reason": "missing_mapping",
+          "actionExecuted": false,
+          "counterBefore": 3,
+          "counterAfter": 3,
+          "sensors": {
+            "presence": {
+              "action": "DENY",
+              "code": "CAPSULE_NOT_LAWFUL",
+              "reason": "Intent 'fixture.counter.unmapped' has no law article mapping"
+            },
+            "evaluation": null
+          },
+          "evaluation": null
+        }
+      },
+      "hash": "21e0321f1c1ba6177c9b2019d5b9786f931e9ab988504cbb6e4a7f350cf6d1c6",
+      "prev_hash": "428fdc394257037f37e4b10ac91d8f2d6acb1f7d87350fef319168ba9aba4cf6",
+      "sig": {
+        "alg": "ed25519",
+        "publicKeyHex": "1babaae521c9c74863de7025c41eb087a271d080df2c8eaeda0c5352c9b4d3b2",
+        "sigHex": "09f034ae3b21d81c85968d8a8ade8c41077526df080defe44e50062643a368e4e3a1e130c5e84b461c63d6bfeafee016da4adbfd73daec4263b07eca87889700",
+        "kid": "example-run-key"
+      }
+    }
+  ],
+  "verification": {
+    "openlogs": {
+      "ok": true,
+      "records": 3,
+      "integrity": {
+        "ok": true
+      },
+      "signatures": {
+        "ok": true,
+        "present": 3,
+        "total": 3
+      },
+      "trust": {
+        "ok": true,
+        "trusted": 3,
+        "unresolved": 0,
+        "revoked": 0,
+        "unsigned": 0,
+        "actorBound": 3,
+        "validAtEventTime": 3,
+        "total": 3
+      },
+      "semantics": {
+        "ok": true,
+        "validTps": 3,
+        "validEvents": 3,
+        "validIndexes": 3,
+        "validPolicies": 3,
+        "total": 3
+      },
+      "policy": {
+        "ok": true,
+        "mode": "require-signature+require-kid+require-trusted-key+require-actor-binding+require-event-policy+require-monotonic-tps"
+      }
+    },
+    "applicationBindings": "pass",
+    "finalCounter": 3
+  }
+}

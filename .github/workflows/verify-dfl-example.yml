@@ -1,0 +1,54 @@
+name: Verify DFL intent example
+on:
+  push:
+    branches: [main, development]
+    paths:
+      - 'packages/dfl-sdk/**'
+      - 'packages/dfl-types/**'
+      - 'examples/intent-article/**'
+      - 'website/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/verify-dfl-example.yml'
+  pull_request:
+    paths:
+      - 'packages/dfl-sdk/**'
+      - 'packages/dfl-types/**'
+      - 'examples/intent-article/**'
+      - 'website/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/verify-dfl-example.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            examples/intent-article/package-lock.json
+      - run: npm ci --ignore-scripts --workspace @nextera.one/openact-dfl-types --workspace @nextera.one/openact-dfl-sdk --include-workspace-root
+      - run: npm test --workspace @nextera.one/openact-dfl-sdk
+      - run: npm ci --prefix examples/intent-article --ignore-scripts --workspaces=false
+      - run: npm test --prefix examples/intent-article --workspaces=false
+      - name: Verify the published example snapshot
+        run: |
+          node --input-type=module <<'JS'
+          import {readFile} from 'node:fs/promises';
+          import assert from 'node:assert/strict';
+          import {verifyExample} from './examples/intent-article/example.mjs';
+          const body=await readFile('website/intent-example.json');
+          assert.deepEqual(body,await readFile('examples/intent-article/example-output.json'));
+          const artifact=JSON.parse(body);
+          const evidence=JSON.parse(await readFile('examples/intent-article/verification.json'));
+          await verifyExample(artifact,{trustedPublicKeyHex:evidence.snapshot.trustedPublicKeyHex});
+          JS
+      - run: node website/build.mjs
+      - run: node --test website/site.test.mjs

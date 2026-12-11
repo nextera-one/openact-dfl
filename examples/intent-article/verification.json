@@ -1,0 +1,95 @@
+{
+  "format": 1,
+  "status": "PASS",
+  "node": "v24.12.0",
+  "scope": "Local in-memory example; no transport/server/provider calls",
+  "tests": {
+    "groups": 9,
+    "passed": 9
+  },
+  "installedDependencyAudit": {
+    "findings": 0,
+    "install": "npm ci --ignore-scripts --workspaces=false"
+  },
+  "snapshot": {
+    "path": "example-output.json",
+    "bytes": 17347,
+    "sha256": "a6f226a6145b35619b414fc5db8e1188edb555daa7e2e08d441335c21bd71e3b",
+    "trustedPublicKeyHex": "1babaae521c9c74863de7025c41eb087a271d080df2c8eaeda0c5352c9b4d3b2",
+    "trustProvenance": "Public key from the just-created local run; private key was discarded. Not inferred from an untrusted remote artifact."
+  },
+  "cases": [
+    {
+      "caseId": "allowed",
+      "intent": "fixture.counter.add",
+      "lawRef": "dfl://L:law.fixture.counter;LV:1.0.0;A:art.counter.increment_limit;AV:1.0.0@T:T%3Agreg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+      "outcome": "allow",
+      "reason": "article_permitted",
+      "actionExecuted": true
+    },
+    {
+      "caseId": "denied",
+      "intent": "fixture.counter.add",
+      "lawRef": "dfl://L:law.fixture.counter;LV:1.0.0;A:art.counter.increment_limit;AV:1.0.0@T:T%3Agreg.m3.c1.y26.m12.d5.h12.m0.s0.m0",
+      "outcome": "deny",
+      "reason": "article_denied",
+      "actionExecuted": false
+    },
+    {
+      "caseId": "missing-mapping",
+      "intent": "fixture.counter.unmapped",
+      "lawRef": null,
+      "outcome": "deny",
+      "reason": "missing_mapping",
+      "actionExecuted": false
+    }
+  ],
+  "verification": {
+    "openlogs": {
+      "ok": true,
+      "records": 3,
+      "integrity": {
+        "ok": true
+      },
+      "signatures": {
+        "ok": true,
+        "present": 3,
+        "total": 3
+      },
+      "trust": {
+        "ok": true,
+        "trusted": 3,
+        "unresolved": 0,
+        "revoked": 0,
+        "unsigned": 0,
+        "actorBound": 3,
+        "validAtEventTime": 3,
+        "total": 3
+      },
+      "semantics": {
+        "ok": true,
+        "validTps": 3,
+        "validEvents": 3,
+        "validIndexes": 3,
+        "validPolicies": 3,
+        "total": 3
+      },
+      "policy": {
+        "ok": true,
+        "mode": "require-signature+require-kid+require-trusted-key+require-actor-binding+require-event-policy+require-monotonic-tps"
+      }
+    },
+    "applicationBindings": "pass",
+    "finalCounter": 3
+  },
+  "sideEffects": {
+    "counterFinal": 3,
+    "actualOperation": "Only an in-memory increment",
+    "publicSnapshotWritten": true,
+    "privateKeysWritten": false,
+    "externalApi": false,
+    "database": false,
+    "service": false
+  },
+  "release": "Local source integration example only; no npm release, commit, push or live deployment performed by this agent."
+}

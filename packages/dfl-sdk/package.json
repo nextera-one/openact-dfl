@@ -15,13 +15,13 @@
     "@nextera.one/openact-dfl-types": "^0.1.0"
   },
   "optionalDependencies": {
-    "@nextera.one/tps-standard": "*"
+    "@nextera.one/tps-standard": "0.8.0"
   },
   "devDependencies": {
     "@types/node": "^22.13.14"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "test": "echo \"No tests yet for @nextera.one/openact-dfl-sdk\""
+    "test": "npm run build --workspace @nextera.one/openact-dfl-types && npm run build && node --test test/tps-compat.test.mjs"
   }
 }

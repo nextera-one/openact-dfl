@@ -1,0 +1,20 @@
+{
+  "name": "dfl-intent-article-example",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local DFL article mapping using real AXIS admission sensors and signed OpenLogs records",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node run.mjs",
+    "generate": "node run.mjs --write",
+    "test": "node --test example.test.mjs"
+  },
+  "dependencies": {
+    "@nextera.one/axis-server-sdk": "3.0.0",
+    "@nextera.one/openlogs-sdk": "2.2.0",
+    "@nextera.one/openact-dfl-sdk": "file:../../packages/dfl-sdk",
+    "@nextera.one/openact-dfl-types": "file:../../packages/dfl-types",
+    "reflect-metadata": "0.2.2"
+  }
+}

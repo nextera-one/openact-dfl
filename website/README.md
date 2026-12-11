@@ -2,9 +2,11 @@
 
 Canonical host: https://dfl.openat.nextera.one/ · canonical OPP record: `opp.json`.
 
-This authored static site explains existing OpenAct DFL laws, articles,
-coordinates and condition evaluation. It changes no SDK, package version, law
-server or application admission policy. The older CDN landing app is retained
+This authored static site explains OpenAct DFL laws, articles, coordinates and
+condition evaluation, with a runnable local AXIS/DFL/OpenLogs example and its
+signed public output. The current source includes bounded TPS time compatibility;
+no package version, law server or deployed application admission policy changes.
+The older CDN landing app is retained
 as source history and is not included in this artifact.
 
 Use Node 24 for the source-example check, which uses Node's built-in TypeScript
@@ -17,12 +19,18 @@ node website/build.mjs
 node --test website/site.test.mjs
 ```
 
-`build.mjs` emits only the closed 14-file `website/dist` root: seven HTML routes,
+`build.mjs` emits only the closed 16-file `website/dist` root: eight HTML routes,
 a 404 document, one stylesheet, the small theme script, OPP record, robots,
-sitemap and llms discovery text. The examples are precomputed from the existing
-source; no SDK, server code, source archive, manifest lock, private configuration
+sitemap and llms discovery text, plus the signed example JSON. Examples are
+recorded local runs; no SDK, server code, source archive, manifest lock, private configuration
 or network evaluator is exported. Every page works without JavaScript. The only
 script switches the local color theme and stores that preference on this host.
+
+The checked-in `intent-example.json` is the exact public output of the executable
+example under `examples/intent-article`. Follow that directory's README to install
+its exact dependencies, build the sibling DFL source, run its tests and verify
+the signed output against the explicitly selected run public key. Regenerate the
+snapshot only after those checks pass; never include private signing keys.
 
 The reviewed specification label is `DFL-1.0.0`; five source packages declare
 `0.1.2`, independently of root workspace metadata. There is no umbrella release

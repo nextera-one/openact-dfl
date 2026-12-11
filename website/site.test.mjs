@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { root, output, origin, routes } from './build.mjs';
 import { sourceExamples } from './probe-examples.mjs';
 
-const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt'].sort();
+const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt'].sort();
 async function files(directory, prefix = '') {
   const result = [];
   for (const entry of await readdir(directory)) {
@@ -18,11 +18,11 @@ async function files(directory, prefix = '') {
   return result.sort();
 }
 
-test('closed artifact contains only 14 authored public files', async () => {
+test('closed artifact contains only the authored public pages and signed example', async () => {
   assert.deepEqual(await files(output), expected);
 });
 
-test('all seven routes have a single canonical, useful no-JS content and accessible navigation', async () => {
+test('all eight routes have a single canonical, useful no-JS content and accessible navigation', async () => {
   for (const page of routes) {
     const html = await readFile(join(output,page.path,'index.html'),'utf8');
     assert.equal((html.match(/<h1>/g)||[]).length,1);
@@ -82,7 +82,7 @@ test('documented examples equal unchanged local source results; source never shi
   assert.ok(script.includes("'dfl-color-theme'"));
 });
 
-test('discovery lists exactly the seven canonical documentation routes', async () => {
+test('discovery lists exactly the eight canonical documentation routes', async () => {
   const sitemap = await readFile(join(output,'sitemap.xml'),'utf8');
   assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),routes.map(page=>origin+page.path));
   assert.ok((await readFile(join(output,'robots.txt'),'utf8')).includes(origin+'/sitemap.xml'));
@@ -91,11 +91,32 @@ test('discovery lists exactly the seven canonical documentation routes', async (
   assert.ok(llms.includes('not a live law service'));
 });
 
+test('the example page and download describe the same public decision records', async () => {
+  const original = await readFile(join(root, 'intent-example.json'));
+  assert.deepEqual(await readFile(join(output, 'examples/intent-article/record.json')), original);
+  const artifact = JSON.parse(original);
+  assert.deepEqual(artifact.records.map(record => record.entry.data.outcome), ['allow', 'deny', 'deny']);
+  assert.deepEqual(artifact.records.map(record => record.entry.data.actionExecuted), [true, false, false]);
+  assert.equal(artifact.records[2].entry.data.reason, 'missing_mapping');
+  assert.equal(artifact.finalCounter, 3);
+  assert.equal(artifact.verification.applicationBindings, 'pass');
+  for (const layer of ['integrity', 'signatures', 'trust', 'semantics', 'policy']) assert.equal(artifact.verification.openlogs[layer].ok, true);
+  const html = await readFile(join(output, 'examples/intent-article/index.html'), 'utf8');
+  assert.ok(html.includes(artifact.publicKeyHex));
+  assert.ok(html.includes('record.json'));
+  assert.ok(html.includes('npm test --workspace @nextera.one/openact-dfl-sdk'));
+  assert.doesNotMatch(original.toString(), /privateKey|secretKey|BEGIN PRIVATE KEY/i);
+  assert.equal(artifact.records[0].entry.data.lawRef, artifact.records[1].entry.data.lawRef);
+  assert.match(artifact.records[0].entry.data.lawRef, /@T:/);
+  const home = await readFile(join(output, 'index.html'), 'utf8');
+  assert.ok(home.includes('href="/examples/intent-article/"'));
+});
+
 test('integration and license pages retain the key source boundaries', async () => {
   const integration = await readFile(join(output,'integration/index.html'),'utf8');
   for (const text of ['LawArticlePresenceSensor','LawEvaluationSensor','application callback','Strict mode','audit mode','not automatically']) assert.ok(integration.includes(text),text);
   const coordinates = await readFile(join(output,'coordinates/index.html'),'utf8');
-  assert.ok(coordinates.includes('legacy'));
+  assert.match(coordinates, /legacy/i);
   assert.ok(coordinates.includes('remain strings'));
   const license = await readFile(join(output,'license/index.html'),'utf8');
   assert.ok(license.includes('No new software or documentation license'));

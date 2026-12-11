@@ -15,6 +15,18 @@ Retain the practical policy DSL parser/evaluator and its existing types, client,
 
 The separate universal-law or digital-constitution product direction is retired. Additional policy-platform expansion needs a concrete application workflow. A configured evaluator applies application rules; it does not create external authority.
 
+## Runnable intent-to-article example
+
+[`examples/intent-article`](examples/intent-article/README.md) connects real public
+AXIS admission sensors to the local DFL evaluator and signed OpenLogs records.
+It shows allow, deny and missing-article outcomes with an in-memory counter.
+The [documentation example](https://dfl.openat.nextera.one/examples/intent-article/)
+publishes a recorded run and local reproduction instructions.
+
+[TPS compatibility](docs/TPS-COMPATIBILITY.md) describes the bounded current
+time forms and preserved legacy behavior. These are unreleased source changes;
+no SDK package versions or production enforcement settings are changed.
+
 This repository is split into separate projects:
 
 - `packages/dfl-types` → `@nextera.one/openact-dfl-types`
