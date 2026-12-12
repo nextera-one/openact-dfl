@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { root, output, origin, routes } from './build.mjs';
 import { sourceExamples } from './probe-examples.mjs';
 
-const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt','openat-reading.css','openat-reading.js'].sort();
+const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt','openat-reading.css','openat-reading.js','openat-static.css'].sort();
 async function files(directory, prefix = '') {
   const result = [];
   for (const entry of await readdir(directory)) {
@@ -31,12 +31,12 @@ test('all eight routes have a single canonical, useful no-JS content and accessi
     assert.ok(html.includes('<a class="skip" href="#main">Skip to content</a>'));
     assert.ok(html.includes('id="main"'));
     assert.ok(html.includes('aria-label="Main"'));
-    assert.ok(html.includes('data-openat-theme'));
-    assert.ok(html.includes('data-openat-reading'));
+    assert.ok(html.includes('id="openat-dark"'));
+    assert.ok(html.includes('id="openat-reading"'));
     assert.ok(html.includes('rel="alternate https://opp.openat.nextera.one/relations/project/" type="application/json"'));
     assert.ok(html.length > 2000);
-    assert.equal((html.match(/data-openat-reading-script/g)||[]).length,1);
-    assert.ok(/src="\/openat-reading\.js\?v=[a-f0-9]{12}"/.test(html));
+    assert.doesNotMatch(html,/data-openat-reading-script/);
+    assert.match(html,/href="\/openat-static\.css\?v=[a-f0-9]{12}"/);
   }
 });
 
@@ -128,11 +128,8 @@ test('integration and license pages retain the key source boundaries', async () 
 });
 
 function withoutAppearance(html){
- assert.match(html,/data-theme="light"/);assert.match(html,/data-reading="false"/);
- assert.equal((html.match(/data-openat-theme(?=\s|>)/g)||[]).length,1);
- assert.equal((html.match(/data-openat-reading(?=\s|>)/g)||[]).length,1);
- assert.equal((html.match(/data-openat-js-notice/g)||[]).length,1);
- assert.match(html,/<body\b[^>]*>\s*<div class="openat-js-note" data-openat-js-notice role="note">/);
- assert.ok(html.includes('<span aria-hidden="true">⚠️</span>'));
- return html.replace(/<script data-openat-reading-script src="\/(?:adapters\/)?openat-reading\.js\?v=[a-f0-9]{12}"><\/script>/g,'');
+ assert.equal((html.match(/id="openat-dark"/g)||[]).length,1);
+ assert.equal((html.match(/id="openat-reading"/g)||[]).length,1);
+ assert.doesNotMatch(html,/data-openat-js-notice|data-openat-reading-script/);
+ return html.replace(/<!-- openat-reading:tools -->[\s\S]*?<!-- \/openat-reading:tools -->/g,'');
 }
