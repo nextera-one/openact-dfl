@@ -1,0 +1,27 @@
+img.openat-project-mark {
+  display: inline-block;
+  inline-size: 2.125rem;
+  block-size: 2.125rem;
+  flex: none;
+  vertical-align: middle;
+  box-sizing: border-box;
+  object-fit: contain;
+  padding: 1px;
+  border-radius: 6px;
+  background: #f9faff;
+}
+img.openat-project-mark.openat-project-mark--large {
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+}
+a.brand:has(> img.openat-project-mark), a.t-brand:has(> img.openat-project-mark) {
+  display: inline-flex;
+  align-items: center;
+  column-gap: .45rem;
+}
+h1 > img.openat-project-mark {
+  margin-inline-end: .35em;
+}
+img.openat-project-mark.header-logo {
+  display: block;
+}

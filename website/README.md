@@ -15,15 +15,16 @@ are needed. No service, DNS, provider or npm publication is started.
 
 ```sh
 node website/probe-examples.mjs --write  # only when updating the documented examples
-node website/build.mjs
-node --test website/site.test.mjs
+npm run build:website
+npm run test:website
 ```
 
-`build.mjs` emits only the closed static `website/dist` root: eight HTML routes,
-a 404 document, site and reading stylesheets, the shared appearance controller and retained compatibility script, OPP record, robots,
-sitemap and llms discovery text, plus the signed example JSON. Examples are
-recorded local runs; no SDK, server code, source archive, manifest lock, private configuration
-or network evaluator is exported. Every page works without JavaScript. The appearance controller switches local color and reading preferences on this host.
+`build.mjs` emits the closed 25-file `website/dist` root: eight reference routes,
+a documentation/license/privacy notice, a 404 document, approved local logo and
+favicon assets, stylesheets, retained compatibility scripts, OPP record, legal
+text, discovery files and the signed example JSON. Examples are recorded local
+runs; no SDK, server code, source archive, manifest lock, private configuration
+or network evaluator is exported. Every page works without JavaScript.
 
 The checked-in `intent-example.json` is the exact public output of the executable
 example under `examples/intent-article`. Follow that directory's README to install
@@ -37,11 +38,36 @@ MIT for the authored DFL project; `LICENSE-MIT.txt` reproduces the reviewed
 repository license verbatim and OPP `payload.license` is `MIT`. Dependency terms
 remain separate; no package publication is inferred from this metadata update.
 
-The checked-in final OPP record is prepared for publication. Root deployment
-must first verify this host and its exact record over trusted HTTPS before the
-Open@Nextera index or brand advertises it as published. Source commits alone do
-not satisfy that deployment gate.
+The checked-in OPP record describes the verified published presence. Building
+locally does not deploy it or change that record. Future publication still
+requires checking the exact reviewed artifact and canonical record over trusted
+HTTPS; a source commit alone does not establish a successful deployment.
 
 ## Appearance controls
 
-All current pages use the shared self-hosted Openat controller: light by default, explicit dark mode, and a local reading preference. The appearance choice stays on this origin; no tracking or external request is added. Core documentation remains readable without JavaScript. Mutable stylesheet/controller links carry content hashes.
+Current pages use local CSS checkbox controls: light by default, with optional
+dark and reading modes. They write no browser storage and load no appearance
+JavaScript. The old controller and theme files remain byte-identical compatibility
+assets and are not referenced by current pages. Stylesheet links carry content
+hashes.
+
+## Reviewed presentation inputs
+
+`presentation.mjs` renders the authored homepage metadata and documentation
+notice from `presentation/profile.json` and the canonical OPP record. The dated
+documentation revision is an explicit reviewed source value, independent of SDK
+versions, OPP `updated_at`, the machine clock and Git checkout time. The privacy
+notice preserves the reviewed access-log disclosure and unverified retention
+period; the presentation review is not a full accessibility certification.
+
+The four source assets in `presentation/` reproduce the approved Openat logo and
+profile styles. Their published filenames are derived from their SHA-256 bytes.
+No staging overlay, remote server, shared workspace or network request is needed
+by the build.
+
+`presentation/approved-live-files.json` is an independent acceptance fixture for
+the reviewed 25-file public tree. Tests compare every output byte/hash and reject
+extra files, then check links, notice scope, preserved examples and metadata. A
+future approved content change must deliberately review and update that fixture;
+do not regenerate it from unreviewed build output. The existing GitHub workflow
+runs the complete website suite, including presentation and SEO checks.

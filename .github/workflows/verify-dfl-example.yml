@@ -50,5 +50,5 @@ jobs:
           const evidence=JSON.parse(await readFile('examples/intent-article/verification.json'));
           await verifyExample(artifact,{trustedPublicKeyHex:evidence.snapshot.trustedPublicKeyHex});
           JS
-      - run: node website/build.mjs
-      - run: node --test website/site.test.mjs
+      - run: npm run build:website
+      - run: npm run test:website

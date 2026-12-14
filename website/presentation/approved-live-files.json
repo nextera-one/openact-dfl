@@ -1,0 +1,107 @@
+{
+  "host": "dfl.openat.nextera.one",
+  "documentationRevision": "2026-12-14",
+  "provenance": "Approved public DFL file inventory after the logo and Presentation Profile rollouts; independent of this builder.",
+  "files": {
+    "404.html": {
+      "sha256": "62a85a10c00708423a25c4a2fb2075f581dc6a09b05bcd831da0e41ff45f0e96",
+      "bytes": 2355
+    },
+    "LICENSE-MIT.txt": {
+      "sha256": "a1b589dcb9328c09ed5a87a5feaa1b46d9eb06f6ddd65d8d67b9466a921de630",
+      "bytes": 1063
+    },
+    "articles/index.html": {
+      "sha256": "a8251e9d352a26e81bcb8517cd22134d6fcc4cbdc17bb07ccaa094cfb6000406",
+      "bytes": 7769
+    },
+    "assets/openat-project-logo.7abf80601fa545b9.png": {
+      "sha256": "7abf80601fa545b98aa01fbb177f14db97dbba110235a4c3956d3234712d6c7c",
+      "bytes": 10146
+    },
+    "assets/openat-project-logo.a4e378fc641b4b0c.css": {
+      "sha256": "a4e378fc641b4b0cc26104c0b929b986f06aa921c4dbccbe7eaff78705287f2f",
+      "bytes": 625
+    },
+    "assets/openat-project-logo.a62a1224a2790c78.svg": {
+      "sha256": "a62a1224a2790c78b7e7ea181da8829dd344004325256dc9d6755748aacc471d",
+      "bytes": 477
+    },
+    "coordinates/index.html": {
+      "sha256": "f40629564cc75b45da0aa7948a9b82774a4bc8396d768606628983334fb56dc6",
+      "bytes": 8035
+    },
+    "examples/intent-article/index.html": {
+      "sha256": "7dd23ffa91154654a502fd0fe2923fce73917353f4f87e9b24199aaf24833941",
+      "bytes": 11406
+    },
+    "examples/intent-article/record.json": {
+      "sha256": "a6f226a6145b35619b414fc5db8e1188edb555daa7e2e08d441335c21bd71e3b",
+      "bytes": 17347
+    },
+    "history/index.html": {
+      "sha256": "11dade3568e5ad3c32f7b5f5d41c706dffd9d5f047c356b44c4a15fd0c60df48",
+      "bytes": 6736
+    },
+    "index.html": {
+      "sha256": "2251213c5065b70d0a88fab49d156a94672a405d69523c0f9dd92c1730eda187",
+      "bytes": 7217
+    },
+    "integration/index.html": {
+      "sha256": "2f0f332380277e76f6162efa7ad831de5e650f890a413abf514579d656bc3141",
+      "bytes": 7145
+    },
+    "license/index.html": {
+      "sha256": "034eaa89e974b08f3222bb3b3764cd0d542ff86386d0612194171a8f6e64d667",
+      "bytes": 4921
+    },
+    "llms.txt": {
+      "sha256": "bea12f34745e12f800d64e7bed3b9a0472437bb74bd0ce8afa4cb980cecdcb20",
+      "bytes": 2119
+    },
+    "openat-reading.css": {
+      "sha256": "0d3e2388c05e72d348c591712b00b57faad2d08ed758f782a207d0aaab42abe6",
+      "bytes": 2632
+    },
+    "openat-reading.js": {
+      "sha256": "70cebd6e73d37d2540197aca252c9ea2103bb697db02f9ea210236f1c6c4a636",
+      "bytes": 2875
+    },
+    "openat-static.css": {
+      "sha256": "00c5431f10f863d94f81edaa028b9e7062d2ff8dbc420cc64d8ed6bef08fa89f",
+      "bytes": 2699
+    },
+    "opp.json": {
+      "sha256": "7eee1e9f648a52edcf89c93386b95e4a7d4358ff542faa34a73c3cee45e778d0",
+      "bytes": 855
+    },
+    "robots.txt": {
+      "sha256": "6208677f72602fd989b55abf085eb216c38fe10469d6db019210c07184dcbef3",
+      "bytes": 75
+    },
+    "sitemap.xml": {
+      "sha256": "af786a29a1cc29b257fc1bf1490a30b2dfd53b8fc6608c9c9de86283e790f9a0",
+      "bytes": 685
+    },
+    "spec/index.html": {
+      "sha256": "b3fe4343569e00a7995eeaed23998793ce7d7ffd2ddadfa833af05003b9d6f71",
+      "bytes": 7286
+    },
+    "styles.css": {
+      "sha256": "5eaac993f0e102e097f389dd0b0fc98d52ce6abede2db5fb4aff5f221afe1fa1",
+      "bytes": 4452
+    },
+    "theme.js": {
+      "sha256": "906f32ae3cb7a92fbf7ba831423fc9710b4873d2064b9f0cf2135b5cc8d4b260",
+      "bytes": 873
+    },
+    "assets/openat-document-profile.de7ccf828c2f253c.css": {
+      "sha256": "de7ccf828c2f253cfa3af1180aeadc21d41bf7fbe16712dd9347d463c2f9958a",
+      "bytes": 2248
+    },
+    "documentation.html": {
+      "sha256": "809ec1d64ad0d6683399c78e0f3a7566ab04abb8fcc702a6ececaa821e4c4037",
+      "bytes": 3223
+    }
+  }
+}

@@ -12,7 +12,9 @@
     "test": "npm run test -w @nextera.one/openact-dfl-types && npm run test -w @nextera.one/openact-dfl-sdk && npm run test -w @nextera.one/openact-dfl-client && npm run test -w @nextera.one/openact-dfl-server && npm run test -w @nextera.one/openact-dfl-cli && npm run test -w @nextera.one/openact-dfl-landing",
     "lint": "echo \"No lint configured yet\"",
     "dev:server": "npm --workspace @nextera.one/openact-dfl-server run dev",
-    "dev:landing": "npm --workspace @nextera.one/openact-dfl-landing run dev"
+    "dev:landing": "npm --workspace @nextera.one/openact-dfl-landing run dev",
+    "build:website": "node website/build.mjs",
+    "test:website": "node --test website/*.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.3"

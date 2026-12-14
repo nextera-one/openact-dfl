@@ -1,0 +1,61 @@
+header.openat-doc-identity { display: contents; }
+.openat-doc-details {
+  margin: .85rem 0 1.1rem;
+  font-size: .9rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.openat-doc-details p { margin: .28rem 0; }
+.openat-doc-details a { color: inherit; text-decoration: underline; text-underline-offset: .14em; }
+.openat-doc-skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.openat-doc-skip:focus {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 100;
+  padding: .6rem .9rem;
+  color: CanvasText;
+  background: Canvas;
+  outline: 3px solid currentColor;
+}
+body.openat-doc-page {
+  margin: 0;
+  color: #182239;
+  background: #f8fafc;
+  font: 100%/1.65 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+html:has(#openat-dark:checked) body.openat-doc-page { color: #eef2fc; background: #141c29; }
+.openat-doc-page main, .openat-doc-page > nav, .openat-doc-page > .openat-reading-tools {
+  width: min(calc(100% - 2rem), 68ch);
+  margin-inline: auto;
+}
+.openat-doc-page > nav { padding-block: .75rem; }
+.openat-doc-page main { padding-bottom: 3rem; }
+.openat-doc-page h1, .openat-doc-page h2 { line-height: 1.2; }
+.openat-doc-page a { color: inherit; text-underline-offset: .18em; }
+.openat-doc-page :focus-visible, .openat-doc-details :focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+html:not(:has(#openat-dark:checked)) body[data-openat-profile-site="df"] .eyebrow,
+html:not(:has(#openat-dark:checked)) body[data-openat-profile-site="law"] .eyebrow {
+  color: #526680;
+}
+body[data-openat-profile-site="fieldprotocol"] .card .number { color: #405e50; }
+html:has(#openat-dark:checked) body[data-openat-profile-site="fieldprotocol"] .card .number {
+  color: #b7d3c3;
+}
+html:not(:has(#openat-dark:checked)) body[data-openat-profile-site="javelle"]
+  :is(.hero__status,.hero__chip,.tagline--strong,.step__num,.mode-chip,.plugin-cmd,.inline-code,.flow-card code,.contract-item code,.form-status,.rule-label,.runtime-section .kicker,.footer__inner > span,.feature-card:first-child .card-tag,.doc-card:first-child .card-tag) {
+  color: #0b6561;
+}
+html:has(#openat-dark:checked) body[data-openat-profile-site="tvp"] .t-stat span {
+  color: #b5c2d3;
+}

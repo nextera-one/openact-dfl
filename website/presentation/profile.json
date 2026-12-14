@@ -1,0 +1,13 @@
+{
+  "documentationRevision": "2026-12-14",
+  "status": "Experimental documentation",
+  "owner": "https://github.com/nextera-one",
+  "steward": "Nextera",
+  "documentationLicense": {
+    "status": "Confirmed",
+    "text": "MIT covers the authored Digital Fabric Law repository, including its software and documentation.",
+    "url": "https://dfl.openat.nextera.one/license/"
+  },
+  "accessLoggingConfirmed": true,
+  "logRetentionVerified": false
+}

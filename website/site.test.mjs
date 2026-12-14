@@ -2,10 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir, lstat } from 'node:fs/promises';
 import { join } from 'node:path';
-import { root, output, origin, routes } from './build.mjs';
+import { root, output, origin, routes, canonicalPaths } from './build.mjs';
+import {presentationAssets} from './presentation.mjs';
 import { sourceExamples } from './probe-examples.mjs';
 
-const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt','openat-reading.css','openat-reading.js','openat-static.css'].sort();
+const expected = ['index.html','spec/index.html','articles/index.html','coordinates/index.html','integration/index.html','history/index.html','license/index.html','examples/intent-article/index.html','examples/intent-article/record.json','404.html','documentation.html','styles.css','theme.js','opp.json','robots.txt','sitemap.xml','llms.txt','LICENSE-MIT.txt','openat-reading.css','openat-reading.js','openat-static.css',...Object.values(presentationAssets)].sort();
 async function files(directory, prefix = '') {
   const result = [];
   for (const entry of await readdir(directory)) {
@@ -82,12 +83,12 @@ test('documented examples equal unchanged local source results; source never shi
   assert.ok(script.includes("'openat-theme'"));
 });
 
-test('discovery lists exactly the eight canonical documentation routes', async () => {
+test('discovery lists the eight reference routes and the documentation notice', async () => {
   const sitemap = await readFile(join(output,'sitemap.xml'),'utf8');
-  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),routes.map(page=>origin+page.path));
+  assert.deepEqual([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]),canonicalPaths.map(path=>origin+path));
   assert.ok((await readFile(join(output,'robots.txt'),'utf8')).includes(origin+'/sitemap.xml'));
   const llms = await readFile(join(output,'llms.txt'),'utf8');
-  for (const page of routes) assert.ok(llms.includes(origin+page.path));
+  for (const path of canonicalPaths) assert.ok(llms.includes(origin+path));
   assert.ok(llms.includes('not a live law service'));
 });
 

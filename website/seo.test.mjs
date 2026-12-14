@@ -11,7 +11,7 @@ const decode=value=>value.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/
 const attributes=html=>[...html.matchAll(/<meta\s+(?:property|name)="([^"]+)"\s+content="([^"]*)"\s*\/?\s*>/g)].map(m=>[m[1],decode(m[2])]);
 const one=(rows,key)=>{const values=rows.filter(row=>row[0]===key).map(row=>row[1]);assert.equal(values.length,1,key);return values[0];};
 const pages=[];for(const name of await htmlFiles(root))pages.push({name,html:await readFile(join(root,name),'utf8')});
-test('every indexable document has singleton accurate social metadata and factual schema',()=>{
+test('reference documents retain social metadata and the notice has its own canonical identity',()=>{
  for(const {name,html}of pages){
   const meta=attributes(html),noindex=meta.some(([key,value])=>key==='robots'&&value.includes('noindex'));
   if(name==='404.html'){assert.ok(noindex);assert.doesNotMatch(html,/<link rel="canonical"/);assert.doesNotMatch(html,/<script type="application\/ld\+json">/);assert.doesNotMatch(html,/property="og:image"/);continue;}
@@ -19,6 +19,12 @@ test('every indexable document has singleton accurate social metadata and factua
   const titles=[...html.matchAll(/<title>([^<]+)<\/title>/g)].map(m=>decode(m[1]));assert.equal(titles.length,1);
   const canonical=[...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(m=>decode(m[1]));assert.equal(canonical.length,1);
   const url=canonical[0];assert.ok(url.startsWith(scope),name);assert.equal(new URL(url).search,'');assert.equal(new URL(url).hash,'');
+  if(name==='documentation.html'){
+   assert.equal(url,scope+'documentation.html');
+   assert.equal(titles[0],'Documentation information · DFL — Digital Fabric Law');
+   assert.match(one(meta,'description'),/Documentation license, access, privacy and review information/);
+   assert.doesNotMatch(html,/<script\b/);continue;
+  }
   assert.equal(one(meta,'og:url'),url);assert.equal(one(meta,'og:title'),titles[0]);assert.equal(one(meta,'twitter:title'),titles[0]);
   assert.equal(one(meta,'og:description'),one(meta,'description'));assert.equal(one(meta,'twitter:description'),one(meta,'description'));
   assert.equal(one(meta,'og:type'),'website');assert.equal(one(meta,'twitter:card'),'summary');assert.ok(one(meta,'og:site_name'));
